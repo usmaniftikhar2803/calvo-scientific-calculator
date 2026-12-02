@@ -1,14 +1,26 @@
 <section class="tab-panel" id="tab-stats">
   <div class="formulas-wrap">
     <div class="formulas-card" id="statsCard">
-      <div class="formulas-title" data-i18n="stats_title">Statistics</div>
-      <div class="formulas-subtitle" data-i18n="stats_subtitle">Mean, median, mode, variance, quartiles &amp; more from your data</div>
 
-      <textarea class="formula-search convert-input" id="statsDataInput" rows="3" placeholder="e.g. 4, 8, 15, 16, 23, 42" data-i18n-placeholder="stats_data_placeholder" style="resize:vertical; padding-left:14px; background-image:none;"></textarea>
+      <!-- LIST VIEW — every function on its own line -->
+      <div id="statsListView">
+        <div class="formulas-title" data-i18n="stats_title">Statistics</div>
+        <div class="formulas-subtitle" data-i18n="stats_subtitle">Mean, median, mode, variance, quartiles &amp; more from your data</div>
+        <div class="subject-tool-list" id="statsToolList"></div>
+      </div>
 
-      <div class="stats-fn-row">
-        <label data-i18n="stats_fn_label">Calculate:</label>
-        <select class="formula-search convert-select" id="statsFunctionSelect">
+      <!-- DETAIL VIEW — its own page for the chosen function -->
+      <div id="statsDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="statsDetailBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="statsDetailTitle"></div>
+
+        <textarea class="formula-search convert-input" id="statsDataInput" rows="3" placeholder="e.g. 4, 8, 15, 16, 23, 42" data-i18n-placeholder="stats_data_placeholder" style="resize:vertical; padding-left:14px; background-image:none;"></textarea>
+
+        <div class="stats-fn-row" style="display:none;">
+          <label data-i18n="stats_fn_label">Calculate:</label>
+          <select class="formula-search convert-select" id="statsFunctionSelect">
           <option value="all" data-i18n="stats_fn_all">All Statistics</option>
           <option value="count" data-i18n="stats_count">Count</option>
           <option value="sum" data-i18n="stats_sum">Sum</option>
@@ -38,13 +50,21 @@
           <option value="p10" data-i18n="stats_p10">10th Percentile (P10)</option>
           <option value="p90" data-i18n="stats_p90">90th Percentile (P90)</option>
           <option value="outlierCount" data-i18n="stats_outlier_count">Outlier Count (1.5×IQR rule)</option>
+                  <option value="fiveNum">Five-Number Summary</option>
+          <option value="trimMean">Trimmed Mean (10%)</option>
+          <option value="pearsonSkew">Pearson Skewness Coefficient</option>
+          <option value="zscores">Z-Scores of Each Value</option>
+          <option value="freqTable">Frequency Table</option>
+          <option value="sorted">Sorted Data</option>
         </select>
+        </div>
+
+        <button class="pill-btn save-btn" id="statsCalcBtn" data-i18n="stats_calculate">Calculate</button>
+
+        <div class="prog-error" id="statsError"></div>
+        <div class="stats-result-grid" id="statsResultGrid"></div>
       </div>
 
-      <button class="pill-btn save-btn" id="statsCalcBtn" data-i18n="stats_calculate">Calculate</button>
-
-      <div class="prog-error" id="statsError"></div>
-      <div class="stats-result-grid" id="statsResultGrid"></div>
     </div>
   </div>
 </section>
