@@ -1,0 +1,34 @@
+<section class="tab-panel" id="tab-formulas">
+  <div class="formulas-wrap">
+    <div class="formulas-card">
+
+      <!-- SUBJECT GRID VIEW (default) -->
+      <div id="formulaSubjectView">
+        <h2 class="formulas-title" data-i18n="formulas_title">Formula Library</h2>
+        <p class="formulas-subtitle" data-i18n="formulas_subtitle">9th Class to MS Level — All Subjects</p>
+        <div class="merit-links" id="classLinks" style="margin-bottom:14px;">
+          <div class="merit-links-title">Class-wise Formulas &mdash; pick your class</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="class-wise-formulas.html#9th"><b>9th Class</b><span>Physics, Chem, Math, Bio</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#10th"><b>10th Class</b><span>Physics, Chem, Math, Bio</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#1st"><b>1st Year</b><span>FSc Part-I</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#2nd"><b>2nd Year</b><span>FSc Part-II</span></a>
+          </div>
+          <a class="merit-more" href="class-wise-formulas.html">All classes, with search and print &rarr;</a>
+        </div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </div>
+
+      <!-- SUBJECT DETAIL VIEW (shown after clicking a subject) -->
+      <div id="formulaDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="formulaBackBtn">&larr; <span data-i18n="back_to_subjects">Back</span></button>
+        </div>
+        <h2 class="formulas-title" id="formulaDetailTitle"></h2>
+        <input type="text" class="formula-search" id="formulaSearch" data-i18n-placeholder="formula_search_placeholder" placeholder="Search formulas...">
+        <div class="formula-list" id="formulaList"></div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+<section class="tab-panel" id="tab-timer">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="timerCard">
+      <div class="formulas-title" data-i18n="timer_title">Study Timer</div>
+      <div class="formulas-subtitle" data-i18n="timer_subtitle">Exam countdown or Pomodoro focus sessions — with break reminders</div>
+
+      <div class="subject-pills">
+        <button class="subject-pill active" data-timermode="pomodoro" id="timerModePomodoroBtn" data-i18n="timer_mode_pomodoro">Pomodoro</button>
+        <button class="subject-pill" data-timermode="countdown" id="timerModeCountdownBtn" data-i18n="timer_mode_countdown">Exam Countdown</button>
+      </div>
+
+      <div id="timerPomodoroSettings">
+        <div class="eq-input-row">
+          <div class="eq-input-group">
+            <label data-i18n="timer_focus_min">Focus (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerFocusMin" value="25" min="1" max="180">
+          </div>
+          <div class="eq-input-group">
+            <label data-i18n="timer_break_min">Break (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerBreakMin" value="5" min="1" max="60">
+          </div>
+        </div>
+        <div class="eq-input-row">
+          <div class="eq-input-group">
+            <label data-i18n="timer_long_break_min">Long break (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerLongBreakMin" value="15" min="1" max="90">
+          </div>
+          <div class="eq-input-group">
+            <label data-i18n="timer_cycles_label">Cycles before long break</label>
+            <input type="number" class="formula-search convert-input" id="timerCyclesInput" value="4" min="1" max="12">
+          </div>
+        </div>
+      </div>
+
+      <div id="timerCountdownSettings" style="display:none;">
+        <div class="eq-input-group">
+          <label data-i18n="timer_countdown_min">Minutes</label>
+          <input type="number" class="formula-search convert-input" id="timerCountdownMin" value="60" min="1" max="600">
+        </div>
+      </div>
+
+      <div class="timer-display-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220">
+          <circle class="timer-ring-bg" cx="110" cy="110" r="98"></circle>
+          <circle class="timer-ring-progress" id="timerRingProgress" cx="110" cy="110" r="98"></circle>
+        </svg>
+        <div class="timer-display-text">
+          <div class="timer-time" id="timerTimeDisplay">25:00</div>
+          <div class="timer-phase" id="timerPhaseLabel" data-i18n="timer_phase_focus">Focus</div>
+          <div class="timer-cycle" id="timerCycleLabel"></div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="pill-btn save-btn" id="timerStartBtn" data-i18n="timer_start">Start</button>
+        <button class="pill-btn" id="timerPauseBtn" style="display:none;" data-i18n="timer_pause">Pause</button>
+        <button class="pill-btn" id="timerResetBtn" data-i18n="timer_reset">Reset</button>
+      </div>
+
+      <div class="timer-options-row">
+        <label class="timer-toggle-label">
+          <input type="checkbox" id="timerSoundToggle" checked>
+          <span data-i18n="timer_sound_alert">Sound alert</span>
+        </label>
+        <button class="pill-btn small" id="timerNotifyPermBtn" data-i18n="timer_enable_notify" style="display:none;">Enable Notifications</button>
+      </div>
+      <div class="timer-notify-note" id="timerNotifyNote"></div>
+
+      <div class="merit-links" id="studentLinks" style="margin-top:16px;">
+        <div class="merit-links-title">Time &amp; Study Tools</div>
+        <div class="merit-links-grid">
+          <a class="merit-link" href="attendance-calculator.html"><b>Attendance</b><span>leaves left</span></a>
+          <a class="merit-link" href="age-calculator.html"><b>Age</b><span>years, months, days</span></a>
+          <a class="merit-link" href="date-difference-calculator.html"><b>Date Difference</b><span>days between dates</span></a>
+          <a class="merit-link" href="word-counter.html"><b>Word Counter</b><span>&amp; reading time</span></a>
+          <a class="merit-link" href="image-to-pdf.html"><b>Image to PDF</b><span>photos &rarr; one PDF</span></a>
+          <a class="merit-link" href="compress-pdf.html"><b>Compress PDF</b><span>reduce file size</span></a>
+          <a class="merit-link" href="passport-photo-maker.html"><b>Passport Photo</b><span>AI background, print sheet</span></a>
+          <a class="merit-link" href="photo-resizer.html"><b>Photo Resizer</b><span>passport size, KB</span></a>
+          <a class="merit-link" href="merge-split-pdf.html"><b>Merge &amp; Split PDF</b><span>join, extract, delete pages</span></a>
+          <a class="merit-link" href="title-page-generator.html"><b>Title Page</b><span>assignment cover page</span></a>
+          <a class="merit-link" href="cv-builder.html"><b>CV Builder</b><span>resume as PDF</span></a>
+          <a class="merit-link" href="notes-todo.html"><b>Notes &amp; To-Do</b><span>homework list, offline</span></a>
+          <a class="merit-link" href="citation-generator.html"><b>Citation Generator</b><span>APA, MLA, Harvard</span></a>
+          <a class="merit-link" href="exam-planner.html"><b>Exam Planner</b><span>datesheet, countdown</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
