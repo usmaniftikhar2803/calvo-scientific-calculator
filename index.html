@@ -1627,10 +1627,23 @@ Biology,10</textarea>
 <section class="tab-panel" id="tab-programmer">
   <div class="formulas-wrap">
     <div class="formulas-card" id="programmerCard">
-      <div class="formulas-title" data-i18n="prog_title">Programmer Mode</div>
-      <div class="formulas-subtitle" data-i18n="prog_subtitle">Base conversions &amp; bitwise operations</div>
 
-      <div class="prog-base-row">
+      <!-- LIST VIEW — every function on its own line -->
+      <div id="progListView">
+        <div class="formulas-title" data-i18n="prog_title">Programmer Mode</div>
+        <div class="formulas-subtitle" data-i18n="prog_subtitle">Base conversions &amp; bitwise operations</div>
+        <div class="subject-tool-list" id="progToolList"></div>
+      </div>
+
+      <!-- DETAIL VIEW — its own page for the chosen function -->
+      <div id="progDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="progDetailBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="progDetailTitle"></div>
+
+        <div id="progSecBase">
+          <div class="prog-base-row">
         <input type="text" class="formula-search convert-input" id="progDecInput" placeholder="Decimal" data-i18n-placeholder="prog_dec_placeholder" value="0">
       </div>
       <div class="prog-base-grid">
@@ -1648,30 +1661,59 @@ Biology,10</textarea>
         </div>
       </div>
       <div class="prog-error" id="progError"></div>
+        </div>
 
-      <div class="app-card-header" style="margin-top:18px;">
-        <h3 class="ai-saved-title" data-i18n="prog_width_title">Bit Width</h3>
+        <div id="progSecOperands">
+          <div class="eq-input-row">
+            <div class="eq-input-group">
+              <label data-i18n="prog_operand_a">A</label>
+              <input type="number" class="formula-search convert-input" id="progOpA" value="12">
+            </div>
+            <div class="eq-input-group" id="progOpBGroup">
+              <label data-i18n="prog_operand_b">B</label>
+              <input type="number" class="formula-search convert-input" id="progOpB" value="10">
+            </div>
+          </div>
+        </div>
+
+        <div id="progSecBitPosN">
+          <div class="eq-input-row">
+            <div class="eq-input-group">
+              <label data-i18n="prog_bitpos_label">Position N</label>
+              <input type="number" class="formula-search convert-input" id="progBitPosN" value="0" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div id="progSecToolParam">
+          <div class="eq-input-row" id="progToolParamRow" style="display:none; margin-top:10px;">
+        <div class="eq-input-group">
+          <label id="progToolParamLabel" data-i18n="prog_param_from_width">From Width</label>
+          <input type="number" class="formula-search convert-input" id="progToolParam" value="8" min="1">
+        </div>
       </div>
-      <div class="subject-pills" id="progWidthPills">
+        </div>
+
+        <div id="progSecWidth">
+          <div class="app-card-header" style="margin-top:14px;">
+            <h3 class="ai-saved-title" data-i18n="prog_width_title">Bit Width</h3>
+          </div>
+          <div class="subject-pills" id="progWidthPills">
         <button class="subject-pill" data-width="8">8-bit</button>
         <button class="subject-pill active" data-width="16">16-bit</button>
         <button class="subject-pill" data-width="32">32-bit</button>
       </div>
+        </div>
 
-      <div class="app-card-header" style="margin-top:18px;">
-        <h3 class="ai-saved-title" data-i18n="prog_bitwise_title">Bitwise Operations</h3>
-      </div>
-      <div class="eq-input-row">
-        <div class="eq-input-group">
-          <label data-i18n="prog_operand_a">A</label>
-          <input type="number" class="formula-search convert-input" id="progOpA" value="12">
+        <div id="progSecResults" style="margin-top:6px;">
+          <div class="prog-bitwise-result" id="progBitwiseResult"></div>
+          <div class="prog-bitwise-result" id="progBitPosResult"></div>
+          <div class="prog-bitwise-result" id="progToolResult"></div>
         </div>
-        <div class="eq-input-group">
-          <label data-i18n="prog_operand_b">B</label>
-          <input type="number" class="formula-search convert-input" id="progOpB" value="10">
-        </div>
-      </div>
-      <div class="subject-pills" id="progOpPills">
+
+        <!-- selectors driven by the list on the previous page -->
+        <div style="display:none;" aria-hidden="true">
+          <div class="subject-pills" id="progOpPills">
         <button class="subject-pill active" data-bop="AND">AND</button>
         <button class="subject-pill" data-bop="OR">OR</button>
         <button class="subject-pill" data-bop="XOR">XOR</button>
@@ -1685,29 +1727,13 @@ Biology,10</textarea>
         <button class="subject-pill" data-bop="ROR">ROR A,B</button>
         <button class="subject-pill" data-bop="MOD">A MOD B</button>
       </div>
-      <div class="prog-bitwise-result" id="progBitwiseResult"></div>
-
-      <div class="app-card-header" style="margin-top:18px;">
-        <h3 class="ai-saved-title" data-i18n="prog_bitpos_title">Bit Manipulation</h3>
-      </div>
-      <div class="eq-input-row">
-        <div class="eq-input-group">
-          <label data-i18n="prog_bitpos_label">Position N</label>
-          <input type="number" class="formula-search convert-input" id="progBitPosN" value="0" min="0">
-        </div>
-      </div>
-      <div class="subject-pills" id="progBitPosPills">
+          <div class="subject-pills" id="progBitPosPills">
         <button class="subject-pill active" data-bitop="SET">SET</button>
         <button class="subject-pill" data-bitop="CLEAR">CLEAR</button>
         <button class="subject-pill" data-bitop="TOGGLE">TOGGLE</button>
         <button class="subject-pill" data-bitop="TEST">TEST</button>
       </div>
-      <div class="prog-bitwise-result" id="progBitPosResult"></div>
-
-      <div class="app-card-header" style="margin-top:18px;">
-        <h3 class="ai-saved-title" data-i18n="prog_tools_title">More Tools</h3>
-      </div>
-      <div class="subject-pills" id="progToolPills">
+          <div class="subject-pills" id="progToolPills">
         <button class="subject-pill active" data-tool="popcount">Bit Count</button>
         <button class="subject-pill" data-tool="twos">2's Complement</button>
         <button class="subject-pill" data-tool="gcdlcm">GCD / LCM</button>
@@ -1727,13 +1753,9 @@ Biology,10</textarea>
         <button class="subject-pill" data-tool="signextend">Sign Extend</button>
         <button class="subject-pill" data-tool="custombase">Custom Base</button>
       </div>
-      <div class="eq-input-row" id="progToolParamRow" style="display:none; margin-top:10px;">
-        <div class="eq-input-group">
-          <label id="progToolParamLabel" data-i18n="prog_param_from_width">From Width</label>
-          <input type="number" class="formula-search convert-input" id="progToolParam" value="8" min="1">
         </div>
       </div>
-      <div class="prog-bitwise-result" id="progToolResult"></div>
+
     </div>
   </div>
 </section>
@@ -1741,14 +1763,26 @@ Biology,10</textarea>
 <section class="tab-panel" id="tab-stats">
   <div class="formulas-wrap">
     <div class="formulas-card" id="statsCard">
-      <div class="formulas-title" data-i18n="stats_title">Statistics</div>
-      <div class="formulas-subtitle" data-i18n="stats_subtitle">Mean, median, mode, variance, quartiles &amp; more from your data</div>
 
-      <textarea class="formula-search convert-input" id="statsDataInput" rows="3" placeholder="e.g. 4, 8, 15, 16, 23, 42" data-i18n-placeholder="stats_data_placeholder" style="resize:vertical; padding-left:14px; background-image:none;"></textarea>
+      <!-- LIST VIEW — every function on its own line -->
+      <div id="statsListView">
+        <div class="formulas-title" data-i18n="stats_title">Statistics</div>
+        <div class="formulas-subtitle" data-i18n="stats_subtitle">Mean, median, mode, variance, quartiles &amp; more from your data</div>
+        <div class="subject-tool-list" id="statsToolList"></div>
+      </div>
 
-      <div class="stats-fn-row">
-        <label data-i18n="stats_fn_label">Calculate:</label>
-        <select class="formula-search convert-select" id="statsFunctionSelect">
+      <!-- DETAIL VIEW — its own page for the chosen function -->
+      <div id="statsDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="statsDetailBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="statsDetailTitle"></div>
+
+        <textarea class="formula-search convert-input" id="statsDataInput" rows="3" placeholder="e.g. 4, 8, 15, 16, 23, 42" data-i18n-placeholder="stats_data_placeholder" style="resize:vertical; padding-left:14px; background-image:none;"></textarea>
+
+        <div class="stats-fn-row" style="display:none;">
+          <label data-i18n="stats_fn_label">Calculate:</label>
+          <select class="formula-search convert-select" id="statsFunctionSelect">
           <option value="all" data-i18n="stats_fn_all">All Statistics</option>
           <option value="count" data-i18n="stats_count">Count</option>
           <option value="sum" data-i18n="stats_sum">Sum</option>
@@ -1778,13 +1812,21 @@ Biology,10</textarea>
           <option value="p10" data-i18n="stats_p10">10th Percentile (P10)</option>
           <option value="p90" data-i18n="stats_p90">90th Percentile (P90)</option>
           <option value="outlierCount" data-i18n="stats_outlier_count">Outlier Count (1.5×IQR rule)</option>
+                  <option value="fiveNum">Five-Number Summary</option>
+          <option value="trimMean">Trimmed Mean (10%)</option>
+          <option value="pearsonSkew">Pearson Skewness Coefficient</option>
+          <option value="zscores">Z-Scores of Each Value</option>
+          <option value="freqTable">Frequency Table</option>
+          <option value="sorted">Sorted Data</option>
         </select>
+        </div>
+
+        <button class="pill-btn save-btn" id="statsCalcBtn" data-i18n="stats_calculate">Calculate</button>
+
+        <div class="prog-error" id="statsError"></div>
+        <div class="stats-result-grid" id="statsResultGrid"></div>
       </div>
 
-      <button class="pill-btn save-btn" id="statsCalcBtn" data-i18n="stats_calculate">Calculate</button>
-
-      <div class="prog-error" id="statsError"></div>
-      <div class="stats-result-grid" id="statsResultGrid"></div>
     </div>
   </div>
 </section>

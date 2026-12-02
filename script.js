@@ -679,6 +679,14 @@ const SUB_SCREENS = {
     depth() { return shown('matrixDetailView') ? 1 : 0; },
     closeBtn() { return 'matrixDetailBackBtn'; }
   },
+  stats: {
+    depth() { return shown('statsDetailView') ? 1 : 0; },
+    closeBtn() { return 'statsDetailBackBtn'; }
+  },
+  programmer: {
+    depth() { return shown('progDetailView') ? 1 : 0; },
+    closeBtn() { return 'progDetailBackBtn'; }
+  },
   quiz: {
     depth() {
       if (shown('quizPlayScreen') || shown('quizResultScreen') || shown('flashcardPlayScreen') || shown('flashcardResultScreen')) return 2;
@@ -9665,7 +9673,33 @@ setTimeout(() => {
       ci95: { ok: ciLow !== null, html: statCell(t('stats_ci95'), ciLow !== null ? (round(ciLow) + ' – ' + round(ciHigh)) : t('stats_na')) },
       p10: { ok: true, html: statCell(t('stats_p10'), round(p10)) },
       p90: { ok: true, html: statCell(t('stats_p90'), round(p90)) },
-      outlierCount: { ok: outlierCount !== null, html: statCell(t('stats_outlier_count'), outlierCount !== null ? outlierCount : t('stats_na')) }
+      outlierCount: { ok: outlierCount !== null, html: statCell(t('stats_outlier_count'), outlierCount !== null ? outlierCount : t('stats_na')) },
+      fiveNum: {
+        ok: n >= 4, label: 'Five-Number Summary',
+        html: n >= 4 ? statCell('Minimum', round(min)) + statCell('Q1', round(q1)) + statCell(t('stats_median'), round(median)) + statCell('Q3', round(q3)) + statCell('Maximum', round(max)) : ''
+      },
+      trimMean: {
+        ok: true, label: 'Trimmed Mean (10%)',
+        html: (function () {
+          const k = Math.floor(0.1 * n);
+          const kept = sorted.slice(k, n - k);
+          return statCell('Trimmed Mean (10%)', round(kept.reduce((x, y) => x + y, 0) / kept.length)) + statCell('Values removed', 2 * k);
+        })()
+      },
+      pearsonSkew: {
+        ok: n > 1 && stdSample > 0, label: 'Pearson Skewness Coefficient',
+        html: (n > 1 && stdSample > 0) ? statCell('Pearson Skewness (3 × (mean − median) / s)', round(3 * (mean - median) / stdSample)) : ''
+      },
+      zscores: {
+        ok: n > 1 && stdSample > 0, label: 'Z-Scores of Each Value',
+        html: (n > 1 && stdSample > 0) ? nums.slice(0, 60).map(v => statCell('z for ' + v, round((v - mean) / stdSample))).join('') : ''
+      },
+      freqTable: {
+        ok: true, label: 'Frequency Table',
+        html: Object.keys(freq).map(Number).sort((x, y) => x - y).slice(0, 60)
+          .map(v => statCell('Value ' + v, freq[v] + ' time' + (freq[v] > 1 ? 's' : '') + ' (' + round(freq[v] / n * 100) + '%)')).join('')
+      },
+      sorted: { ok: true, label: 'Sorted Data', html: statCell('Sorted (low to high)', sorted.join(', ')) }
     };
 
     const order = ['count', 'sum', 'mean', 'median', 'mode', 'range', 'minmax', 'stdPop', 'stdSample',
@@ -9678,7 +9712,7 @@ setTimeout(() => {
       order.forEach(key => { html += entries[key].html; });
     } else if (entries[selected]) {
       const entry = entries[selected];
-      html = entry.ok ? entry.html : statCell(t(selected === 'quartiles' ? 'stats_fn_quartiles' : 'stats_' + selected), t('stats_err_min_n'));
+      html = entry.ok ? entry.html : statCell(entry.label || t(selected === 'quartiles' ? 'stats_fn_quartiles' : 'stats_' + selected), t('stats_err_min_n'));
     }
     resultGrid.innerHTML = html;
   }
@@ -9689,6 +9723,133 @@ setTimeout(() => {
       if (dataInput.value.trim() !== '') computeStats();
     });
   }
+})();
+
+/* ============================================
+   STATISTICS — list of functions, each on its own page
+   ============================================ */
+(function () {
+  const listView = document.getElementById('statsListView');
+  const detailView = document.getElementById('statsDetailView');
+  const listEl = document.getElementById('statsToolList');
+  const titleEl = document.getElementById('statsDetailTitle');
+  const backBtn = document.getElementById('statsDetailBackBtn');
+  const sel = document.getElementById('statsFunctionSelect');
+  const calcBtn = document.getElementById('statsCalcBtn');
+  const dataInput = document.getElementById('statsDataInput');
+  const grid = document.getElementById('statsResultGrid');
+  const err = document.getElementById('statsError');
+  if (!listView || !detailView || !listEl || !sel || !backBtn) return;
+
+  const arrow = '<span class="subject-tool-row-arrow">&rarr;</span>';
+  function head(txt) { return '<div class="formulas-subtitle" style="margin:14px 2px 4px;font-weight:700;">' + txt + '</div>'; }
+  let html = head('Descriptive Statistics');
+  [...sel.options].forEach(o => {
+    const key = o.getAttribute('data-i18n');
+    html += '<div class="subject-tool-row" data-sfn="' + o.value + '"><span class="subject-tool-row-name"' + (key ? ' data-i18n="' + key + '"' : '') + '>' + o.textContent + '</span>' + arrow + '</div>';
+  });
+  html += head('Tests & Regression');
+  [['Hypothesis Testing (t, z, &chi;&sup2;)', 'hypothesis-test-calculator.html'],
+   ['ANOVA (One-Way)', 'anova-calculator.html'],
+   ['Correlation & Regression', 'correlation-regression-calculator.html']].forEach(x => {
+    html += '<a class="subject-tool-row" href="' + x[1] + '" style="text-decoration:none;"><span class="subject-tool-row-name">' + x[0] + '</span>' + arrow + '</a>';
+  });
+  listEl.innerHTML = html;
+
+  function openFn(value, name) {
+    sel.value = value;
+    titleEl.textContent = name;
+    grid.innerHTML = ''; err.textContent = '';
+    listView.style.display = 'none';
+    detailView.style.display = '';
+    if (dataInput.value.trim() !== '') calcBtn.click();
+    const p = document.getElementById('tab-stats'); if (p) p.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+  listEl.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-sfn]');
+    if (!row) return;
+    openFn(row.dataset.sfn, row.querySelector('.subject-tool-row-name').textContent);
+  });
+  backBtn.addEventListener('click', () => {
+    detailView.style.display = 'none';
+    listView.style.display = '';
+  });
+})();
+
+/* ============================================
+   PROGRAMMER — list of functions, each on its own page
+   ============================================ */
+(function () {
+  const listView = document.getElementById('progListView');
+  const detailView = document.getElementById('progDetailView');
+  const listEl = document.getElementById('progToolList');
+  const titleEl = document.getElementById('progDetailTitle');
+  const backBtn = document.getElementById('progDetailBackBtn');
+  const opPills = document.getElementById('progOpPills');
+  const bitPills = document.getElementById('progBitPosPills');
+  const toolPills = document.getElementById('progToolPills');
+  if (!listView || !detailView || !listEl || !backBtn || !opPills || !bitPills || !toolPills) return;
+
+  const arrow = '<span class="subject-tool-row-arrow">&rarr;</span>';
+  const bitNames = { SET: 'Set Bit N', CLEAR: 'Clear Bit N', TOGGLE: 'Toggle Bit N', TEST: 'Test Bit N' };
+  const needsB = { gcdlcm: 1, hamming: 1, overflow: 1 };
+  function head(txt) { return '<div class="formulas-subtitle" style="margin:14px 2px 4px;font-weight:700;">' + txt + '</div>'; }
+  function row(type, key, name) { return '<div class="subject-tool-row" data-ptype="' + type + '" data-pkey="' + key + '"><span class="subject-tool-row-name">' + name + '</span>' + arrow + '</div>'; }
+
+  let html = head('Number Bases') + row('base', 'base', 'Base Converter (DEC / BIN / OCT / HEX)');
+  html += head('Bitwise Operations');
+  opPills.querySelectorAll('[data-bop]').forEach(b => { html += row('bop', b.dataset.bop, b.textContent); });
+  html += head('Bit Manipulation');
+  bitPills.querySelectorAll('[data-bitop]').forEach(b => { html += row('bitop', b.dataset.bitop, bitNames[b.dataset.bitop] || b.textContent); });
+  html += head('More Tools');
+  toolPills.querySelectorAll('[data-tool]').forEach(b => { html += row('tool', b.dataset.tool, b.textContent); });
+  listEl.innerHTML = html;
+
+  const secs = {
+    base: document.getElementById('progSecBase'),
+    operands: document.getElementById('progSecOperands'),
+    bitposN: document.getElementById('progSecBitPosN'),
+    param: document.getElementById('progSecToolParam'),
+    width: document.getElementById('progSecWidth')
+  };
+  const results = {
+    bop: document.getElementById('progBitwiseResult'),
+    bitop: document.getElementById('progBitPosResult'),
+    tool: document.getElementById('progToolResult')
+  };
+  const bGroup = document.getElementById('progOpBGroup');
+  const show = (el, on) => { if (el) el.style.display = on ? '' : 'none'; };
+
+  function openFn(type, key, name) {
+    titleEl.textContent = name;
+    show(secs.base, type === 'base');
+    show(secs.operands, type !== 'base');
+    show(secs.bitposN, type === 'bitop');
+    show(secs.param, type === 'tool');
+    show(secs.width, true);
+    Object.keys(results).forEach(k => show(results[k], k === type));
+    show(bGroup, (type === 'bop' && key !== 'NOT') || (type === 'tool' && !!needsB[key]));
+    const pills = type === 'bop' ? opPills : type === 'bitop' ? bitPills : type === 'tool' ? toolPills : null;
+    if (pills) {
+      const attr = type === 'bop' ? 'data-bop' : type === 'bitop' ? 'data-bitop' : 'data-tool';
+      const btn = pills.querySelector('[' + attr + '="' + key + '"]');
+      if (btn) btn.click();
+    }
+    listView.style.display = 'none';
+    detailView.style.display = '';
+    const p = document.getElementById('tab-programmer'); if (p) p.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+  listEl.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-ptype]');
+    if (!r) return;
+    openFn(r.dataset.ptype, r.dataset.pkey, r.querySelector('.subject-tool-row-name').textContent);
+  });
+  backBtn.addEventListener('click', () => {
+    detailView.style.display = 'none';
+    listView.style.display = '';
+  });
 })();
 
 /* ============================================
