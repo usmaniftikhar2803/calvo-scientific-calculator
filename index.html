@@ -789,8 +789,1174 @@ if(_t&&/^(midnight|ocean|rose|slate|forest|grape|mint|ember|sunflower|coral|lave
 </div>
 
 <script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent = new Date().getFullYear();});</script>
-<script>/* Tool panels load on demand from /panels/ (index.html?tab=graph etc.), so the home page stays light. Stand-ins keep the shared script from touching elements of tools that are not open. */
-(function(){var OK=["formulas", "convert", "percentage", "aisolver", "quiz", "graph", "eqsolver", "matrix", "programmer", "stats", "subjecttools", "timer"],C={},M={"formulaSubjectView":"div","classLinks":"div","subjectGrid":"div","formulaDetailView":"div","formulaBackBtn":"button","formulaDetailTitle":"h2","formulaSearch":"input","formulaList":"div","convertCategoryPills":"div","convertFrom":"input","convertFromUnit":"select","convertSwapBtn":"button","convertTo":"input","convertToUnit":"select","convertHint":"div","convertSteps":"div","convertAttribution":"div","meritLinks":"div","percentModeGrid":"div","legacyPercentPanels":"div","percentPanelBasic":"div","gradeSubjectList":"div","gradeAddSubjectBtn":"button","gradeResultBox":"div","savePercentBtn":"button","percentSaveNote":"div","percentPanelCgpa":"div","cgpaScale":"select","cgpaTable":"div","cgpaAddRow":"button","cgpaAddSemester":"button","cgpaResult":"div","saveCgpaBtn":"button","saveSemesterHistoryBtn":"button","shareCgpaImgBtn":"button","cgpaSaveNote":"div","cgpaSemesterBlock":"div","clearGpaHistoryBtn":"button","gpaTrendResult":"div","gpaHistoryList":"div","clearSavedBtn":"button","savedResultsList":"div","aiKeyBox":"div","aiApiKeyInput":"input","aiKeyToggleBtn":"button","aiKeyStatus":"div","aiSolverBox":"div","aiQuestionInput":"textarea","aiModePills":"div","aiModeQuickBtn":"button","aiModeDetailedBtn":"button","aiImageInput":"input","aiImagePickBtn":"button","aiVoiceBtn":"button","aiImageFilename":"span","aiImageClearBtn":"button","aiImagePreviewWrap":"div","aiImagePreview":"img","aiEditPhotoBtn":"button","aiSolveBtn":"button","aiRefreshBtn":"button","aiSaveBtn":"button","aiExplainSimpleBtn":"button","aiListenBtn":"button","aiTeachBtn":"button","aiWhatsappBtn":"button","aiResultBox":"div","aiSimpleExplainBox":"div","aiClearSavedBtn":"button","aiSavedSearchInput":"input","aiSavedList":"div","aiCropOverlay":"div","aiCropCloseBtn":"button","aiCropStage":"div","aiCropImg":"img","aiCropBox":"div","aiCropRotateLeftBtn":"button","aiCropRotateRightBtn":"button","aiCropResetBtn":"button","aiCropCancelBtn":"button","aiCropApplyBtn":"button","quizCard":"div","quizSubtitle":"div","quizModePills":"div","quizModeFormulaBtn":"button","quizModePracticeBtn":"button","quizModeFlashcardsBtn":"button","quizSetupScreen":"div","quizSubjectPills":"div","quizCountScreen":"div","quizBackBtn":"button","quizCountSubjectLabel":"div","quizCountNumberLabel":"div","quizDifficultyPills":"div","quizLengthLabel":"label","quizLengthSelect":"select","flashcardDueNote":"div","quizStartBtn":"button","quizEmptyNote":"div","quizPlayScreen":"div","quizProgressLabel":"span","quizScoreLabel":"span","quizProgressFill":"div","quizQuestionCat":"div","quizQuestionText":"div","quizOptionsList":"div","quizExplanationBox":"div","quizNextBtn":"button","quizQuitBtn":"button","quizResultScreen":"div","quizResultScoreText":"div","quizResultMsg":"div","quizRestartBtn":"button","quizWrongReviewWrap":"div","quizReviewToggleBtn":"button","quizWrongReviewList":"div","flashcardPlayScreen":"div","flashcardProgressLabel":"span","flashcardDueLabel":"span","flashcardProgressFill":"div","flashcardStage":"div","flashcardInner":"div","flashcardCat":"div","flashcardName":"div","flashcardCatBack":"div","flashcardExpr":"div","flashcardRateRow":"div","flashcardQuitBtn":"button","flashcardResultScreen":"div","flashcardResultScoreText":"div","flashcardResultMsg":"div","flashcardRestartBtn":"button","graphCard":"div","graphStep1":"div","graphTypeList":"div","graphModeFnBtn":"button","graphModeCircleBtn":"button","graphMode3DBtn":"button","graphModePolarBtn":"button","graphModeParametricBtn":"button","graphModeInequalityBtn":"button","graphModeImplicitBtn":"button","graphModeSlopeBtn":"button","graphModeContourBtn":"button","graphModeDataBtn":"button","graphModeScatterBtn":"button","graphModeLineBtn":"button","graphModeAreaBtn":"button","graphModePieBtn":"button","graphModeHistBtn":"button","graphModeBoxBtn":"button","graphModeNormalBtn":"button","graphModeBinomialBtn":"button","graphModeRegBtn":"button","graphModeArgandBtn":"button","graphModeVectorsBtn":"button","graphStep2":"div","graphBackToListBtn":"button","graphStep2Title":"div","graphFunctionPanel":"div","graphFnInput":"input","graphQuickBtns":"div","graphXMin":"input","graphXMax":"input","graphToolsRow":"div","graphShowSecond":"input","graphShowDeriv":"input","graphShowIntegral":"input","graphTableBtn":"button","graphFn2Input":"input","graphIntegralRow":"div","graphIntA":"input","graphIntB":"input","graphError":"div","graphCircleStartPanel":"div","graphCircleQuickBtns":"div","graph3DPanel":"div","graph3DFnInput":"input","graph3DQuickBtns":"div","graph3DError":"div","graphPolarPanel":"div","graphPolarFnInput":"input","graphPolarQuickBtns":"div","graphPolarThetaMax":"input","graphPolarError":"div","graphParametricPanel":"div","graphParamXInput":"input","graphParamYInput":"input","graphParamQuickBtns":"div","graphParamTMin":"input","graphParamTMax":"input","graphParamError":"div","graphInequalityPanel":"div","graphIneqInput":"input","graphIneqQuickBtns":"div","graphIneqXMin":"input","graphIneqXMax":"input","graphIneqError":"div","graphImplicitPanel":"div","graphImplicitInput":"input","graphImplicitQuickBtns":"div","graphImplicitMin":"input","graphImplicitMax":"input","graphImplicitError":"div","graphDataPanel":"div","graphDataInput":"textarea","graphDataBarBtn":"button","graphDataScatterBtn":"button","graphDataLineBtn":"button","graphDataAreaBtn":"button","graphDataError":"div","graphPiePanel":"div","graphPieInput":"textarea","graphPieError":"div","graphSlopePanel":"div","graphSlopeInput":"input","graphSlopeMin":"input","graphSlopeMax":"input","graphSlopeX0":"input","graphSlopeY0":"input","graphSlopeError":"div","graphContourPanel":"div","graphContourInput":"input","graphContourMin":"input","graphContourMax":"input","graphContourLevels":"input","graphContourError":"div","graphHistPanel":"div","graphHistInput":"textarea","graphHistBins":"input","graphHistError":"div","graphBoxPanel":"div","graphBoxInput":"textarea","graphBoxError":"div","graphNormalPanel":"div","graphNormMean":"input","graphNormSd":"input","graphNormError":"div","graphBinomialPanel":"div","graphBinN":"input","graphBinP":"input","graphBinError":"div","graphRegressionPanel":"div","graphRegInput":"textarea","graphRegError":"div","graphArgandPanel":"div","graphArgInput":"textarea","graphArgError":"div","graphVectorsPanel":"div","graphVecInput":"textarea","graphVecError":"div","graphShowBtn":"button","graphStep3":"div","graphBackToInputBtn":"button","graphStep3Title":"div","graphStep3Error":"div","graphCanvas":"canvas","graph3DCanvas":"canvas","graphLegend":"div","graphUnitCirclePanel":"div","graphAngleSlider":"input","graphAngleReadout":"div","graphAngleDeg":"span","graphAngleValues":"span","graphIntValue":"div","graph3DHint":"div","graphTableWrap":"div","eqCard":"div","eqListView":"div","eqModePills":"div","eqModeLinearBtn":"button","eqModeQuadBtn":"button","eqDetailView":"div","eqDetailBackBtn":"button","eqDetailTitle":"div","eqDynamicInputs":"div","eqSolveBtn":"button","eqStepsBox":"div","matrixCard":"div","matrixListView":"div","matrixToolList":"div","matrixDetailView":"div","matrixDetailBackBtn":"button","matrixDetailTitle":"div","matrixSize2Btn":"button","matrixSize3Btn":"button","matrixSize4Btn":"button","matrixGridA":"div","matrixBBlock":"div","matrixGridB":"div","matrixScalarBlock":"div","matrixScalarInput":"input","matrixPowerBlock":"div","matrixPowerInput":"input","matrixCalcBtn":"button","matrixResultBox":"div","programmerCard":"div","progDecInput":"input","progBinInput":"input","progOctInput":"input","progHexInput":"input","progError":"div","progWidthPills":"div","progOpA":"input","progOpB":"input","progOpPills":"div","progBitwiseResult":"div","progBitPosN":"input","progBitPosPills":"div","progBitPosResult":"div","progToolPills":"div","progToolParamRow":"div","progToolParamLabel":"label","progToolParam":"input","progToolResult":"div","statsCard":"div","statsDataInput":"textarea","statsFunctionSelect":"select","statsCalcBtn":"button","statsError":"div","statsResultGrid":"div","subjectToolsCard":"div","subjectToolsCategoryView":"div","subjectToolsCategoryGrid":"div","chemLinks":"div","calcLinks":"div","mathLinks":"div","physicsLinks":"div","subjectToolsListView":"div","subjectToolsListBackBtn":"button","subjectToolsListTitle":"div","subjectToolsList":"div","subjectToolsDetailView":"div","subjectToolsBackBtn":"button","subjectToolsDetailTitle":"div","subjectToolsBody":"div","subjectToolsCalcBtn":"button","subjectToolsResult":"div","timerCard":"div","timerModePomodoroBtn":"button","timerModeCountdownBtn":"button","timerPomodoroSettings":"div","timerFocusMin":"input","timerBreakMin":"input","timerLongBreakMin":"input","timerCyclesInput":"input","timerCountdownSettings":"div","timerCountdownMin":"input","timerRingProgress":"circle","timerTimeDisplay":"div","timerPhaseLabel":"div","timerCycleLabel":"div","timerStartBtn":"button","timerPauseBtn":"button","timerResetBtn":"button","timerSoundToggle":"input","timerNotifyPermBtn":"button","timerNotifyNote":"div","studentLinks":"div"},g=document.getElementById.bind(document);var m=/[?&]tab=([a-z]+)/.exec(location.search);if(m&&OK.indexOf(m[1])>-1){try{var x=new XMLHttpRequest();x.open("GET","panels/"+m[1]+".html",false);x.send();if(x.status===200){var d=document.createElement("div");d.innerHTML=x.responseText;while(d.firstChild)document.body.appendChild(d.firstChild)}}catch(e){}}function mk(i){return C[i]||(C[i]=document.createElement(M[i]))}document.getElementById=function(i){var e=g(i);if(e||!Object.prototype.hasOwnProperty.call(M,i))return e;return mk(i)};Object.keys(M).forEach(function(i){if(/^[A-Za-z_$][\w$]*$/.test(i)&&!(i in window)){try{Object.defineProperty(window,i,{configurable:true,get:function(){return g(i)||mk(i)},set:function(v){Object.defineProperty(window,i,{configurable:true,writable:true,value:v})}})}catch(e){}}})})();</script>
+<!-- Tool panels are built in so every tool opens instantly (no page reload) -->
+<section class="tab-panel" id="tab-formulas">
+  <div class="formulas-wrap">
+    <div class="formulas-card">
+
+      <!-- SUBJECT GRID VIEW (default) -->
+      <div id="formulaSubjectView">
+        <h2 class="formulas-title" data-i18n="formulas_title">Formula Library</h2>
+        <p class="formulas-subtitle" data-i18n="formulas_subtitle">9th Class to MS Level — All Subjects</p>
+        <div class="merit-links" id="classLinks" style="margin-bottom:14px;">
+          <div class="merit-links-title">Class-wise Formulas &mdash; pick your class</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="class-wise-formulas.html#9th"><b>9th Class</b><span>Physics, Chem, Math, Bio</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#10th"><b>10th Class</b><span>Physics, Chem, Math, Bio</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#1st"><b>1st Year</b><span>FSc Part-I</span></a>
+            <a class="merit-link" href="class-wise-formulas.html#2nd"><b>2nd Year</b><span>FSc Part-II</span></a>
+          </div>
+          <a class="merit-more" href="class-wise-formulas.html">All classes, with search and print &rarr;</a>
+        </div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </div>
+
+      <!-- SUBJECT DETAIL VIEW (shown after clicking a subject) -->
+      <div id="formulaDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="formulaBackBtn">&larr; <span data-i18n="back_to_subjects">Back</span></button>
+        </div>
+        <h2 class="formulas-title" id="formulaDetailTitle"></h2>
+        <input type="text" class="formula-search" id="formulaSearch" data-i18n-placeholder="formula_search_placeholder" placeholder="Search formulas...">
+        <div class="formula-list" id="formulaList"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-convert">
+  <div class="formulas-wrap">
+    <div class="formulas-card">
+      <h2 class="formulas-title" data-i18n="convert_title">Unit Converter</h2>
+      <p class="formulas-subtitle" data-i18n="convert_subtitle">Length, weight, temperature & more</p>
+
+      <div class="subject-pills" id="convertCategoryPills"></div>
+
+      <div class="convert-row">
+        <div class="convert-field">
+          <input type="number" class="formula-search convert-input" id="convertFrom" data-i18n-placeholder="convert_value_placeholder" placeholder="Value" value="1">
+          <select class="formula-search convert-select" id="convertFromUnit"></select>
+        </div>
+        <button class="pill-btn convert-swap" id="convertSwapBtn" data-i18n-title="convert_swap_title" title="Swap units">&#8646;</button>
+        <div class="convert-field">
+          <input type="text" class="formula-search convert-input" id="convertTo" data-i18n-placeholder="convert_result_placeholder" placeholder="Result" readonly>
+          <select class="formula-search convert-select" id="convertToUnit"></select>
+        </div>
+      </div>
+      <div class="convert-hint" id="convertHint">&nbsp;</div>
+      <div class="convert-steps" id="convertSteps" aria-live="polite"></div>
+      <div class="convert-attribution" id="convertAttribution" data-i18n="convert_rates_attribution" style="display:none;">Rates by ExchangeRate-API</div>
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-percentage">
+  <div class="formulas-wrap">
+    <div class="formulas-card">
+      <h2 class="formulas-title" data-i18n="percent_title">Percentage &amp; GPA / CGPA</h2>
+      <p class="formulas-subtitle" data-i18n="percent_subtitle">Quick percent math, and a full CGPA calculator</p>
+
+      <!-- Admission merit calculators (own pages) -->
+      <div class="merit-links" id="meritLinks">
+        <div class="merit-links-title" data-i18n="pm_title">Calculators</div>
+        <div class="merit-links-grid three" id="percentModeGrid">
+          <a class="merit-link merit-mode" href="marks-percentage-calculator.html"><b data-i18n="mode_percentage">Percentage</b><span data-i18n="pm_percentage_sub">marks to %</span></a>
+          <a class="merit-link merit-mode" href="gpa-calculator.html"><b data-i18n="pm_gpa">GPA</b><span data-i18n="pm_gpa_sub">one semester</span></a>
+          <a class="merit-link merit-mode" href="cgpa-calculator.html"><b data-i18n="pm_cgpa">CGPA</b><span data-i18n="pm_cgpa_sub">all semesters</span></a>
+        </div>
+        <div class="merit-links-title" style="margin-top:14px;">Admission Merit / Aggregate</div>
+        <div class="merit-links-grid">
+          <a class="merit-link" href="mdcat-aggregate-calculator.html"><b>MDCAT</b><span>MBBS / BDS</span></a>
+          <a class="merit-link" href="ecat-aggregate-calculator.html"><b>ECAT</b><span>UET Lahore</span></a>
+          <a class="merit-link" href="nust-aggregate-calculator.html"><b>NUST</b><span>NET merit</span></a>
+          <a class="merit-link" href="fast-aggregate-calculator.html"><b>FAST-NU</b><span>NU test merit</span></a>
+        </div>
+        <a class="merit-more" href="aggregate-calculator.html">More formulas &amp; custom weights &rarr;</a>
+      </div>
+
+
+
+
+      <!-- Old in-page calculators: calculators now open on their own pages; kept hidden so script.js still finds them -->
+      <div id="legacyPercentPanels" style="display:none;">
+      <!-- Percentage tools (subject-wise, like a gradebook) -->
+      <div id="percentPanelBasic" class="percent-panel">
+        <div class="grade-subject-list" id="gradeSubjectList"></div>
+        <button class="pill-btn add-subject-btn" id="gradeAddSubjectBtn" data-i18n="add_subject">+ Add Subject</button>
+        <div class="grade-result-box" id="gradeResultBox">0.00%</div>
+        <button class="pill-btn save-btn" id="savePercentBtn" data-i18n="save_result">&#128190; Save Result</button>
+        <div class="save-note" id="percentSaveNote" style="display:none;"></div>
+      </div>
+
+      <!-- CGPA tools -->
+      <div id="percentPanelCgpa" class="percent-panel" style="display:none;">
+        <div class="cgpa-scale-row">
+          <label data-i18n="grade_scale_label">Grade scale:</label>
+          <select class="formula-search convert-select" id="cgpaScale">
+            <option value="hec" selected>HEC Official (Pakistan, marks → grade)</option>
+            <option value="4" data-i18n="scale_4">4.0 Scale (A=4.0)</option>
+            <option value="4uet" data-i18n="scale_4uet">4.0 Scale (A+=4.0, UET/HEC style)</option>
+          </select>
+        </div>
+        <div class="cgpa-table" id="cgpaTable"></div>
+        <div class="cgpa-actions">
+          <button class="pill-btn" id="cgpaAddRow" data-i18n="add_subject_row">+ Add Subject</button>
+          <button class="pill-btn" id="cgpaAddSemester" data-i18n="add_semester">+ Add Semester (for overall CGPA)</button>
+        </div>
+        <div class="cgpa-result" id="cgpaResult">GPA: 0.00</div>
+        <button class="pill-btn save-btn" id="saveCgpaBtn" data-i18n="save_result">&#128190; Save Result</button>
+        <button class="pill-btn save-btn" id="saveSemesterHistoryBtn" data-i18n="save_semester_btn">&#128200; Save Semester(s) to History</button>
+        <button class="pill-btn save-btn" id="shareCgpaImgBtn" data-i18n="share_card_btn">&#128444; Share as Image</button>
+        <div class="save-note" id="cgpaSaveNote" style="display:none;"></div>
+
+        <!-- Semester-wise GPA history + running CGPA trend (CGPA mode only) -->
+        <div id="cgpaSemesterBlock">
+        <div class="saved-header">
+          <span data-i18n="gpa_history_title">Semester History &amp; CGPA Trend</span>
+          <button class="pill-btn small" id="clearGpaHistoryBtn" data-i18n="clear">Clear</button>
+        </div>
+        <div class="cgpa-trend-result" id="gpaTrendResult" style="display:none;"></div>
+        <div class="formula-list" id="gpaHistoryList"></div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- Saved results (now shown in the History tab; kept hidden so older code still finds it) -->
+      <div class="saved-header" style="display:none;">
+        <span data-i18n="saved_results">Saved Results</span>
+        <button class="pill-btn small" id="clearSavedBtn" data-i18n="clear">Clear</button>
+      </div>
+      <div class="formula-list" id="savedResultsList" style="display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-aisolver">
+  <div class="formulas-wrap">
+    <div class="formulas-card">
+      <h2 class="formulas-title" data-i18n="ai_title">AI Math Solver</h2>
+      <p class="formulas-subtitle" data-i18n="ai_subtitle">Type a question or upload a photo — powered by Google Gemini (free)</p>
+
+      <!-- API key (embedded, collapsible — not a separate gate) -->
+      <div class="ai-key-box" id="aiKeyBox">
+        <div class="ai-key-row">
+          <input type="password" class="formula-search ai-key-input" id="aiApiKeyInput" data-i18n-placeholder="ai_key_placeholder" placeholder="Paste your Gemini API key">
+          <button class="pill-btn" id="aiKeyToggleBtn" type="button" data-i18n="ai_key_show" title="Show/Hide">Show</button>
+        </div>
+        <div class="ai-key-actions">
+          <a class="ai-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="ai_key_get">Get a free key from Google AI Studio</a>
+        </div>
+        <div class="ai-key-status" id="aiKeyStatus"></div>
+      </div>
+
+      <!-- Solver input -->
+      <div class="ai-solver-box" id="aiSolverBox">
+        <textarea class="ai-question-input" id="aiQuestionInput" rows="3" data-i18n-placeholder="ai_question_placeholder" placeholder="Type your question here... any subject"></textarea>
+
+        <div class="subject-pills" id="aiModePills">
+          <button class="subject-pill active" data-aimode="quick" id="aiModeQuickBtn" data-i18n="ai_mode_quick">Quick Answer</button>
+          <button class="subject-pill" data-aimode="detailed" id="aiModeDetailedBtn" data-i18n="ai_mode_detailed">Detailed Explanation</button>
+        </div>
+
+        <div class="ai-image-row">
+          <input type="file" id="aiImageInput" accept="image/*" capture="environment" style="display:none;">
+          <button class="pill-btn" id="aiImagePickBtn" type="button" data-i18n="ai_add_photo">&#128247; Add Photo</button>
+          <button class="pill-btn" id="aiVoiceBtn" type="button" data-i18n="ai_voice_btn">&#127908; Voice</button>
+          <span class="ai-image-filename" id="aiImageFilename"></span>
+          <button class="pill-btn small" id="aiImageClearBtn" type="button" data-i18n="ai_remove_photo" style="display:none;">&#10005; Remove</button>
+        </div>
+        <div class="ai-image-preview-wrap" id="aiImagePreviewWrap" style="display:none;">
+          <img id="aiImagePreview" class="ai-image-preview" alt="">
+          <button class="pill-btn small ai-edit-photo-btn" id="aiEditPhotoBtn" type="button" data-i18n="ai_edit_photo">&#9986; Crop / Rotate</button>
+        </div>
+
+        <div class="ai-solver-actions">
+          <button class="pill-btn save-btn" id="aiSolveBtn" data-i18n="ai_solve">&#10024; Solve</button>
+          <button class="pill-btn" id="aiRefreshBtn" type="button" data-i18n="ai_refresh">&#8635; Refresh</button>
+          <button class="pill-btn" id="aiSaveBtn" type="button" data-i18n="ai_save" style="display:none;">&#128190; Save</button>
+          <button class="pill-btn" id="aiExplainSimpleBtn" type="button" data-i18n="ai_explain_simple" style="display:none;">&#129513; Explain Simply</button>
+          <button class="pill-btn" id="aiListenBtn" type="button" style="display:none;">&#128266; Listen</button>
+          <button class="pill-btn" id="aiTeachBtn" type="button" style="display:none;">&#127891; اردو میں سمجھائیں</button>
+          <button class="pill-btn whatsapp-pill-btn" id="aiWhatsappBtn" type="button" style="display:none;"></button>
+        </div>
+
+        <div class="ai-result-box" id="aiResultBox"></div>
+        <div class="ai-simple-explain-box" id="aiSimpleExplainBox" style="display:none;"></div>
+
+        <div class="app-card-header ai-saved-header">
+          <h3 class="ai-saved-title" data-i18n="ai_saved_title">Saved Questions</h3>
+          <button class="pill-btn small" id="aiClearSavedBtn" data-i18n="clear_all">Clear All</button>
+        </div>
+        <input type="text" class="formula-search" id="aiSavedSearchInput" data-i18n-placeholder="ai_saved_search_placeholder" placeholder="Search saved questions...">
+        <div class="formula-list" id="aiSavedList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Solver: Photo Crop / Rotate Modal -->
+<div class="ai-crop-overlay" id="aiCropOverlay">
+  <div class="ai-crop-modal">
+    <div class="ai-crop-header">
+      <span data-i18n="ai_crop_title">Crop / Rotate Photo</span>
+      <button class="ai-crop-close" id="aiCropCloseBtn" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="ai-crop-stage" id="aiCropStage">
+      <img id="aiCropImg" alt="" draggable="false">
+      <div class="ai-crop-box" id="aiCropBox">
+        <div class="ai-crop-handle ai-crop-handle-nw" data-handle="nw"></div>
+        <div class="ai-crop-handle ai-crop-handle-ne" data-handle="ne"></div>
+        <div class="ai-crop-handle ai-crop-handle-sw" data-handle="sw"></div>
+        <div class="ai-crop-handle ai-crop-handle-se" data-handle="se"></div>
+      </div>
+    </div>
+    <div class="ai-crop-toolbar">
+      <button class="pill-btn small" id="aiCropRotateLeftBtn" type="button" title="Rotate left">&#8634;</button>
+      <button class="pill-btn small" id="aiCropRotateRightBtn" type="button" title="Rotate right">&#8635;</button>
+      <button class="pill-btn small" id="aiCropResetBtn" type="button" data-i18n="ai_crop_reset">Reset</button>
+      <span class="ai-crop-spacer"></span>
+      <button class="pill-btn" id="aiCropCancelBtn" type="button" data-i18n="ai_crop_cancel">Cancel</button>
+      <button class="pill-btn save-btn" id="aiCropApplyBtn" type="button" data-i18n="ai_crop_apply">Apply</button>
+    </div>
+  </div>
+</div>
+
+<section class="tab-panel" id="tab-quiz">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="quizCard">
+      <div class="formulas-title" data-i18n="quiz_title">Formula Quiz</div>
+      <div class="formulas-subtitle" id="quizSubtitle" data-i18n="quiz_subtitle">Test yourself on formulas from any subject</div>
+
+      <div class="subject-pills" id="quizModePills">
+        <button class="subject-pill active" id="quizModeFormulaBtn" data-i18n="quiz_mode_formula">Formula Quiz</button>
+        <button class="subject-pill" id="quizModePracticeBtn" data-i18n="quiz_mode_practice">Practice MCQs</button>
+        <button class="subject-pill" id="quizModeFlashcardsBtn" data-i18n="quiz_mode_flashcards">&#128199; Flashcards</button>
+      </div>
+
+      <div id="quizSetupScreen">
+        <div class="subject-pills" id="quizSubjectPills"></div>
+      </div>
+
+      <div id="quizCountScreen" style="display:none;">
+        <button class="pill-btn quiz-back-btn" id="quizBackBtn" data-i18n="quiz_back">&larr; Back to subjects</button>
+        <div class="quiz-count-subject" id="quizCountSubjectLabel"></div>
+        <div class="quiz-count-number" id="quizCountNumberLabel"></div>
+        <div class="subject-pills" id="quizDifficultyPills" style="display:none;"></div>
+        <div class="quiz-setup-row">
+          <label class="quiz-setup-label" for="quizLengthSelect" id="quizLengthLabel" data-i18n="quiz_length_label">Number of questions</label>
+          <select class="formula-search convert-select" id="quizLengthSelect">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <div class="flashcard-due-note" id="flashcardDueNote" style="display:none;"></div>
+        <button class="pill-btn save-btn" id="quizStartBtn" data-i18n="quiz_start">Start Quiz</button>
+        <div class="quiz-empty-note" id="quizEmptyNote" data-i18n="quiz_not_enough" style="display:none;">This subject doesn't have enough formulas for a quiz yet.</div>
+      </div>
+
+      <div id="quizPlayScreen" style="display:none;">
+        <div class="quiz-progress-row">
+          <span id="quizProgressLabel">Question 1/10</span>
+          <span id="quizScoreLabel"></span>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+
+        <div class="quiz-question-card">
+          <div class="quiz-question-cat" id="quizQuestionCat"></div>
+          <div class="quiz-question-text" id="quizQuestionText"></div>
+        </div>
+
+        <div class="quiz-options" id="quizOptionsList"></div>
+        <div class="quiz-explanation" id="quizExplanationBox" style="display:none;"></div>
+
+        <button class="pill-btn save-btn" id="quizNextBtn" style="display:none;" data-i18n="quiz_next">Next Question</button>
+        <button class="pill-btn" id="quizQuitBtn" data-i18n="quiz_quit">End Quiz</button>
+      </div>
+
+      <div id="quizResultScreen" style="display:none;">
+        <div class="quiz-result-score" id="quizResultScoreText"></div>
+        <div class="quiz-result-msg" id="quizResultMsg"></div>
+        <button class="pill-btn save-btn" id="quizRestartBtn" data-i18n="quiz_restart">Try Again</button>
+        <div id="quizWrongReviewWrap" style="display:none;">
+          <button class="pill-btn" id="quizReviewToggleBtn" data-i18n="quiz_review_wrong">Review Wrong Answers</button>
+          <div id="quizWrongReviewList" class="quiz-wrong-review-list" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Flashcards play screen -->
+      <div id="flashcardPlayScreen" style="display:none;">
+        <div class="quiz-progress-row">
+          <span id="flashcardProgressLabel">Card 1/10</span>
+          <span id="flashcardDueLabel"></span>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="flashcardProgressFill"></div></div>
+
+        <div class="flashcard-stage" id="flashcardStage">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face flashcard-front">
+              <div class="flashcard-cat" id="flashcardCat"></div>
+              <div class="flashcard-name" id="flashcardName"></div>
+              <div class="flashcard-tap-hint" data-i18n="flashcard_tap_hint">Tap card to reveal answer</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="flashcard-cat" id="flashcardCatBack"></div>
+              <div class="flashcard-expr" id="flashcardExpr"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-rate-row" id="flashcardRateRow" style="display:none;">
+          <button class="flashcard-rate-btn rate-again" data-rate="again" data-i18n="flashcard_again">&#128257; Again</button>
+          <button class="flashcard-rate-btn rate-hard" data-rate="hard" data-i18n="flashcard_hard">&#128528; Hard</button>
+          <button class="flashcard-rate-btn rate-good" data-rate="good" data-i18n="flashcard_good">&#128077; Good</button>
+          <button class="flashcard-rate-btn rate-easy" data-rate="easy" data-i18n="flashcard_easy">&#128526; Easy</button>
+        </div>
+
+        <button class="pill-btn" id="flashcardQuitBtn" data-i18n="quiz_quit">End Quiz</button>
+      </div>
+
+      <!-- Flashcards result screen -->
+      <div id="flashcardResultScreen" style="display:none;">
+        <div class="quiz-result-score" id="flashcardResultScoreText"></div>
+        <div class="quiz-result-msg" id="flashcardResultMsg"></div>
+        <button class="pill-btn save-btn" id="flashcardRestartBtn" data-i18n="quiz_restart">Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-graph">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="graphCard">
+
+      <!-- STEP 1 — graph names -->
+      <div id="graphStep1">
+        <div class="formulas-title" data-i18n="graph_title">Function Grapher</div>
+        <div class="formulas-subtitle" data-i18n="graph_pick_subtitle">Step 1 of 3 — choose a graph</div>
+        <div class="subject-pills" id="graphTypeList">
+          <div class="graph-group-label" data-i18n="graph_group_curves">Functions &amp; Curves</div>
+          <button class="subject-pill graph-type-btn" data-graphmode="function" id="graphModeFnBtn" data-i18n="graph_mode_function">Function Graph</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="unitcircle" id="graphModeCircleBtn" data-i18n="graph_mode_unitcircle">Unit Circle</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="surface3d" id="graphMode3DBtn" data-i18n="graph_mode_3d">3D Surface</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="polar" id="graphModePolarBtn" data-i18n="graph_mode_polar">Polar Graph</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="parametric" id="graphModeParametricBtn" data-i18n="graph_mode_parametric">Parametric</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="inequality" id="graphModeInequalityBtn" data-i18n="graph_mode_inequality">Inequality</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="implicit" id="graphModeImplicitBtn" data-i18n="graph_mode_implicit">Implicit Curve (Conics)</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="slopefield" id="graphModeSlopeBtn" data-i18n="graph_mode_slopefield">Slope Field (dy/dx)</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="contour" id="graphModeContourBtn" data-i18n="graph_mode_contour">Contour Plot</button>
+          <div class="graph-group-label" data-i18n="graph_group_stats">Statistics &amp; Data</div>
+          <button class="subject-pill graph-type-btn" data-graphmode="data" data-datatype="bar" id="graphModeDataBtn" data-i18n="graph_data_bar">Bar Chart</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="data" data-datatype="scatter" id="graphModeScatterBtn" data-i18n="graph_data_scatter">Scatter Plot</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="data" data-datatype="line" id="graphModeLineBtn" data-i18n="graph_data_line">Line Chart</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="data" data-datatype="area" id="graphModeAreaBtn" data-i18n="graph_data_area">Area Chart</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="pie" id="graphModePieBtn" data-i18n="graph_mode_pie">Pie Chart</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="histogram" id="graphModeHistBtn" data-i18n="graph_mode_hist">Histogram</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="boxplot" id="graphModeBoxBtn" data-i18n="graph_mode_box">Box Plot</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="normal" id="graphModeNormalBtn" data-i18n="graph_mode_normal">Normal Distribution</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="binomial" id="graphModeBinomialBtn" data-i18n="graph_mode_binomial">Binomial Distribution</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="regression" id="graphModeRegBtn" data-i18n="graph_mode_regression">Linear Regression</button>
+          <div class="graph-group-label" data-i18n="graph_group_math">Math Tools</div>
+          <button class="subject-pill graph-type-btn" data-graphmode="argand" id="graphModeArgandBtn" data-i18n="graph_mode_argand">Complex Plane (Argand)</button>
+          <button class="subject-pill graph-type-btn" data-graphmode="vectors" id="graphModeVectorsBtn" data-i18n="graph_mode_vectors">Vector Addition</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 — functions / inputs of the chosen graph -->
+      <div id="graphStep2" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="graphBackToListBtn" type="button">&larr; <span data-i18n="graph_back_list">All graphs</span></button>
+        </div>
+        <div class="formulas-title" id="graphStep2Title"></div>
+        <div class="formulas-subtitle" data-i18n="graph_step2_subtitle">Step 2 of 3 — enter the functions</div>
+
+      <div id="graphFunctionPanel">
+        <input type="text" class="formula-search convert-input" id="graphFnInput" placeholder="e.g. sin(x), x^2, 2x+3" data-i18n-placeholder="graph_fn_placeholder" value="sin(x)">
+        <div class="graph-quick-row" id="graphQuickBtns">
+          <button class="pill-btn small" data-fn="x^2">x²</button>
+          <button class="pill-btn small" data-fn="x^3">x³</button>
+          <button class="pill-btn small" data-fn="sin(x)">sin(x)</button>
+          <button class="pill-btn small" data-fn="cos(x)">cos(x)</button>
+          <button class="pill-btn small" data-fn="tan(x)">tan(x)</button>
+          <button class="pill-btn small" data-fn="cot(x)">cot(x)</button>
+          <button class="pill-btn small" data-fn="sec(x)">sec(x)</button>
+          <button class="pill-btn small" data-fn="csc(x)">csc(x)</button>
+          <button class="pill-btn small" data-fn="sqrt(x)">√x</button>
+          <button class="pill-btn small" data-fn="cbrt(x)">∛x</button>
+          <button class="pill-btn small" data-fn="1/x">1/x</button>
+          <button class="pill-btn small" data-fn="abs(x)">|x|</button>
+          <button class="pill-btn small" data-fn="exp(x)">eˣ</button>
+          <button class="pill-btn small" data-fn="log(x)">ln(x)</button>
+          <button class="pill-btn small" data-fn="log10(x)">log₁₀(x)</button>
+          <button class="pill-btn small" data-fn="sinh(x)">sinh(x)</button>
+          <button class="pill-btn small" data-fn="cosh(x)">cosh(x)</button>
+          <button class="pill-btn small" data-fn="tanh(x)">tanh(x)</button>
+          <button class="pill-btn small" data-fn="floor(x)">⌊x⌋</button>
+        </div>
+        <div class="graph-range-row">
+          <input type="number" class="formula-search convert-input" id="graphXMin" value="-10">
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphXMax" value="10">
+        </div>
+
+        <div class="graph-tools-row" id="graphToolsRow">
+          <label class="graph-tool-toggle"><input type="checkbox" id="graphShowSecond"> <span data-i18n="graph_tool_compare">Compare g(x)</span></label>
+          <label class="graph-tool-toggle"><input type="checkbox" id="graphShowDeriv"> <span data-i18n="graph_tool_deriv">f'(x)</span></label>
+          <label class="graph-tool-toggle"><input type="checkbox" id="graphShowIntegral"> <span data-i18n="graph_tool_integral">Area (a→b)</span></label>
+          <button class="pill-btn small" id="graphTableBtn" type="button" data-i18n="graph_tool_table">Table</button>
+        </div>
+        <input type="text" class="formula-search convert-input" id="graphFn2Input" placeholder="g(x) e.g. cos(x)" data-i18n-placeholder="graph_fn2_placeholder" value="cos(x)" style="display:none;">
+        <div class="graph-range-row" id="graphIntegralRow" style="display:none;">
+          <input type="number" class="formula-search convert-input" id="graphIntA" value="0">
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphIntB" value="2">
+        </div>
+        <div class="graph-error" id="graphError"></div>
+      </div>
+
+      <div id="graphCircleStartPanel" style="display:none;">
+        <div class="graph-3d-hint" style="margin:4px 0 10px;" data-i18n="graph_circle_note">Pick a starting angle — you can drag the slider on the graph.</div>
+        <div class="graph-quick-row" id="graphCircleQuickBtns">
+          <button class="pill-btn small" data-angle="0">0°</button>
+          <button class="pill-btn small" data-angle="30">30°</button>
+          <button class="pill-btn small active" data-angle="45">45°</button>
+          <button class="pill-btn small" data-angle="60">60°</button>
+          <button class="pill-btn small" data-angle="90">90°</button>
+          <button class="pill-btn small" data-angle="120">120°</button>
+          <button class="pill-btn small" data-angle="135">135°</button>
+          <button class="pill-btn small" data-angle="180">180°</button>
+          <button class="pill-btn small" data-angle="270">270°</button>
+          <button class="pill-btn small" data-angle="360">360°</button>
+        </div>
+      </div>
+
+      <div id="graph3DPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graph3DFnInput" data-i18n-placeholder="graph_3d_placeholder" placeholder="e.g. sin(sqrt(x^2+y^2))" value="sin(sqrt(x*x+y*y))">
+        <div class="graph-quick-row" id="graph3DQuickBtns">
+          <button class="pill-btn small" data-fn3d="x*x+y*y">x²+y²</button>
+          <button class="pill-btn small" data-fn3d="sin(sqrt(x*x+y*y))">sin(√(x²+y²))</button>
+          <button class="pill-btn small" data-fn3d="sin(x)*cos(y)">sin(x)cos(y)</button>
+          <button class="pill-btn small" data-fn3d="x*x-y*y">x²−y²</button>
+          <button class="pill-btn small" data-fn3d="tanh(x)*cos(y)">tanh(x)cos(y)</button>
+          <button class="pill-btn small" data-fn3d="log(x*x+y*y+1)">ln(x²+y²+1)</button>
+        </div>
+        <div class="graph-error" id="graph3DError"></div>
+      </div>
+
+      <div id="graphPolarPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphPolarFnInput" placeholder="r(t) e.g. 1+cos(t)" data-i18n-placeholder="graph_polar_placeholder" value="1+cos(t)">
+        <div class="graph-quick-row" id="graphPolarQuickBtns">
+          <button class="pill-btn small" data-fnpolar="2" data-thetamax="2">r = 2</button>
+          <button class="pill-btn small" data-fnpolar="1+cos(t)" data-thetamax="2">Cardioid</button>
+          <button class="pill-btn small" data-fnpolar="cos(3*t)" data-thetamax="1">Rose (3-petal)</button>
+          <button class="pill-btn small" data-fnpolar="cos(2*t)" data-thetamax="2">Rose (4-petal)</button>
+          <button class="pill-btn small" data-fnpolar="t" data-thetamax="4">Spiral</button>
+          <button class="pill-btn small" data-fnpolar="2*sin(4*t)" data-thetamax="2">8-petal Flower</button>
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_polar_theta_label">θ from 0 to</span>
+          <input type="number" class="formula-search convert-input" id="graphPolarThetaMax" value="2" step="0.5" min="0.5">
+          <span class="graph-range-sep">π</span>
+        </div>
+        <div class="graph-error" id="graphPolarError"></div>
+      </div>
+
+      <div id="graphParametricPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphParamXInput" placeholder="x(t) e.g. cos(t)" data-i18n-placeholder="graph_param_x_placeholder" value="cos(t)">
+        <input type="text" class="formula-search convert-input" id="graphParamYInput" placeholder="y(t) e.g. sin(t)" data-i18n-placeholder="graph_param_y_placeholder" value="sin(t)">
+        <div class="graph-quick-row" id="graphParamQuickBtns">
+          <button class="pill-btn small" data-fnx="cos(t)" data-fny="sin(t)" data-tmax="6.283">Circle</button>
+          <button class="pill-btn small" data-fnx="2*cos(t)" data-fny="sin(t)" data-tmax="6.283">Ellipse</button>
+          <button class="pill-btn small" data-fnx="sin(2*t)" data-fny="sin(3*t)" data-tmax="6.283">Lissajous</button>
+          <button class="pill-btn small" data-fnx="t*cos(t)" data-fny="t*sin(t)" data-tmax="18.85">Spiral</button>
+          <button class="pill-btn small" data-fnx="cos(t)^3" data-fny="sin(t)^3" data-tmax="6.283">Astroid</button>
+          <button class="pill-btn small" data-fnx="t-sin(t)" data-fny="1-cos(t)" data-tmax="12.57">Cycloid</button>
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_range_t_label">t from</span>
+          <input type="number" class="formula-search convert-input" id="graphParamTMin" value="0">
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphParamTMax" value="6.283" step="0.1">
+        </div>
+        <div class="graph-error" id="graphParamError"></div>
+      </div>
+
+      <div id="graphInequalityPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphIneqInput" placeholder="e.g. y > x^2 - 1" data-i18n-placeholder="graph_ineq_placeholder" value="y > x^2 - 1">
+        <div class="graph-quick-row" id="graphIneqQuickBtns">
+          <button class="pill-btn small" data-ineq="y > x^2 - 1">y &gt; x²−1</button>
+          <button class="pill-btn small" data-ineq="y <= 2x + 1">y ≤ 2x+1</button>
+          <button class="pill-btn small" data-ineq="y >= sin(x)">y ≥ sin(x)</button>
+          <button class="pill-btn small" data-ineq="y < 1/x">y &lt; 1/x</button>
+          <button class="pill-btn small" data-ineq="y <= sqrt(x)">y ≤ √x</button>
+          <button class="pill-btn small" data-ineq="y > abs(x)">y &gt; |x|</button>
+        </div>
+        <div class="graph-range-row">
+          <input type="number" class="formula-search convert-input" id="graphIneqXMin" value="-10">
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphIneqXMax" value="10">
+        </div>
+        <div class="graph-error" id="graphIneqError"></div>
+      </div>
+
+      <div id="graphImplicitPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphImplicitInput" placeholder="e.g. x^2 + y^2 = 25" data-i18n-placeholder="graph_implicit_placeholder" value="x^2 + y^2 = 25">
+        <div class="graph-quick-row" id="graphImplicitQuickBtns">
+          <button class="pill-btn small" data-impl="x^2 + y^2 = 25" data-lim="8">Circle</button>
+          <button class="pill-btn small" data-impl="x^2/9 + y^2/4 = 1" data-lim="6">Ellipse</button>
+          <button class="pill-btn small" data-impl="x^2/4 - y^2/9 = 1" data-lim="8">Hyperbola</button>
+          <button class="pill-btn small" data-impl="x^2 = 4*y" data-lim="8">Parabola</button>
+          <button class="pill-btn small" data-impl="x*y = 1" data-lim="6">xy = 1</button>
+          <button class="pill-btn small" data-impl="(x^2 + y^2)^2 = 2*(x^2 - y^2)" data-lim="2.5">Lemniscate</button>
+          <button class="pill-btn small" data-impl="(x^2 + y^2 - 1)^3 = x^2 * y^3" data-lim="1.6">Heart</button>
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_implicit_range">Range</span>
+          <input type="number" class="formula-search convert-input" id="graphImplicitMin" value="-10">
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphImplicitMax" value="10">
+        </div>
+        <div class="graph-error" id="graphImplicitError"></div>
+      </div>
+
+      <div id="graphDataPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphDataInput" rows="4" placeholder="x,y per line e.g.&#10;1,4&#10;2,7&#10;3,5" data-i18n-placeholder="graph_data_placeholder">1,4
+2,7
+3,5
+4,9
+5,6</textarea>
+        <div class="graph-quick-row">
+          <button class="subject-pill active small" data-datatype="bar" id="graphDataBarBtn" data-i18n="graph_data_bar">Bar Chart</button>
+          <button class="subject-pill small" data-datatype="scatter" id="graphDataScatterBtn" data-i18n="graph_data_scatter">Scatter Plot</button>
+          <button class="subject-pill small" data-datatype="line" id="graphDataLineBtn" data-i18n="graph_data_line">Line Chart</button>
+          <button class="subject-pill small" data-datatype="area" id="graphDataAreaBtn" data-i18n="graph_data_area">Area Chart</button>
+        </div>
+        <div class="graph-error" id="graphDataError"></div>
+      </div>
+
+      <div id="graphPiePanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphPieInput" rows="5" placeholder="label,value per line e.g.&#10;Math,40&#10;Physics,30" data-i18n-placeholder="graph_pie_placeholder">Math,40
+Physics,30
+Chemistry,20
+Biology,10</textarea>
+        <div class="graph-error" id="graphPieError"></div>
+      </div>
+
+      <div id="graphSlopePanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphSlopeInput" placeholder="dy/dx = f(x, y) e.g. x - y" data-i18n-placeholder="graph_slope_placeholder" value="x - y">
+        <div class="graph-quick-row">
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"x - y"}'>x − y</button>
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"x + y"}'>x + y</button>
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"y"}'>y</button>
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"x*y"}'>x·y</button>
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"-x/y"}'>−x/y</button>
+          <button class="pill-btn small" data-set='{"graphSlopeInput":"sin(x)*cos(y)"}'>sin(x)·cos(y)</button>
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_implicit_range">Range</span>
+          <input type="number" class="formula-search convert-input" id="graphSlopeMin" value="-5" >
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphSlopeMax" value="5" >
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_slope_start">Solution through (x₀, y₀)</span>
+          <input type="number" class="formula-search convert-input" id="graphSlopeX0" value="0" step="0.5">
+          <input type="number" class="formula-search convert-input" id="graphSlopeY0" value="1" step="0.5">
+        </div>
+        <div class="graph-error" id="graphSlopeError"></div>
+      </div>
+
+      <div id="graphContourPanel" style="display:none;">
+        <input type="text" class="formula-search convert-input" id="graphContourInput" placeholder="z = f(x, y) e.g. x^2 + y^2" data-i18n-placeholder="graph_contour_placeholder" value="x^2 + y^2">
+        <div class="graph-quick-row">
+          <button class="pill-btn small" data-set='{"graphContourInput":"x^2 + y^2"}'>x²+y²</button>
+          <button class="pill-btn small" data-set='{"graphContourInput":"x^2 - y^2"}'>x²−y²</button>
+          <button class="pill-btn small" data-set='{"graphContourInput":"x*y"}'>x·y</button>
+          <button class="pill-btn small" data-set='{"graphContourInput":"sin(x)*cos(y)"}'>sin(x)cos(y)</button>
+          <button class="pill-btn small" data-set='{"graphContourInput":"sin(sqrt(x^2 + y^2))"}'>sin(√(x²+y²))</button>
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_implicit_range">Range</span>
+          <input type="number" class="formula-search convert-input" id="graphContourMin" value="-5" >
+          <span class="graph-range-sep" data-i18n="graph_range_to">to</span>
+          <input type="number" class="formula-search convert-input" id="graphContourMax" value="5" >
+        </div>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_contour_levels">Levels</span>
+          <input type="number" class="formula-search convert-input" id="graphContourLevels" value="8" min="2" max="15">
+        </div>
+        <div class="graph-error" id="graphContourError"></div>
+      </div>
+
+      <div id="graphHistPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphHistInput" rows="5" placeholder="numbers separated by commas or lines e.g.&#10;12, 15, 15, 18, 20" data-i18n-placeholder="graph_hist_placeholder">12, 15, 15, 18, 20, 22, 22, 23, 25, 27, 28, 30, 31, 35, 41</textarea>
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_hist_bins">Bins</span>
+          <input type="number" class="formula-search convert-input" id="graphHistBins" value="5" min="1" max="60">
+        </div>
+        <div class="graph-error" id="graphHistError"></div>
+      </div>
+
+      <div id="graphBoxPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphBoxInput" rows="5" placeholder="numbers separated by commas or lines e.g.&#10;12, 15, 15, 18, 20" data-i18n-placeholder="graph_hist_placeholder">12, 15, 15, 18, 20, 22, 22, 23, 25, 27, 28, 30, 31, 35, 41, 70</textarea>
+        <div class="graph-error" id="graphBoxError"></div>
+      </div>
+
+      <div id="graphNormalPanel" style="display:none;">
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_norm_mean">Mean (μ)</span>
+          <input type="number" class="formula-search convert-input" id="graphNormMean" value="0" step="any">
+          <span class="graph-range-sep" data-i18n="graph_norm_sd">Std dev (σ)</span>
+          <input type="number" class="formula-search convert-input" id="graphNormSd" value="1" step="any" min="0.01">
+        </div>
+        <div class="graph-quick-row">
+          <button class="pill-btn small" data-set='{"graphNormMean":"0","graphNormSd":"1"}'>μ=0, σ=1</button>
+          <button class="pill-btn small" data-set='{"graphNormMean":"50","graphNormSd":"10"}'>μ=50, σ=10</button>
+          <button class="pill-btn small" data-set='{"graphNormMean":"100","graphNormSd":"15"}'>μ=100, σ=15</button>
+        </div>
+        <div class="graph-error" id="graphNormError"></div>
+      </div>
+
+      <div id="graphBinomialPanel" style="display:none;">
+        <div class="graph-range-row">
+          <span class="graph-range-sep" data-i18n="graph_bin_n">Trials (n)</span>
+          <input type="number" class="formula-search convert-input" id="graphBinN" value="10" min="1" max="300">
+          <span class="graph-range-sep" data-i18n="graph_bin_p">Probability (p)</span>
+          <input type="number" class="formula-search convert-input" id="graphBinP" value="0.5" step="0.05" min="0" max="1">
+        </div>
+        <div class="graph-quick-row">
+          <button class="pill-btn small" data-set='{"graphBinN":"10","graphBinP":"0.5"}'>n=10, p=0.5</button>
+          <button class="pill-btn small" data-set='{"graphBinN":"20","graphBinP":"0.3"}'>n=20, p=0.3</button>
+          <button class="pill-btn small" data-set='{"graphBinN":"50","graphBinP":"0.1"}'>n=50, p=0.1</button>
+        </div>
+        <div class="graph-error" id="graphBinError"></div>
+      </div>
+
+      <div id="graphRegressionPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphRegInput" rows="5" placeholder="x,y per line e.g.&#10;1,2&#10;2,4.1&#10;3,5.9" data-i18n-placeholder="graph_reg_placeholder">1,2
+2,4.1
+3,5.9
+4,8.2
+5,9.8</textarea>
+        <div class="graph-error" id="graphRegError"></div>
+      </div>
+
+      <div id="graphArgandPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphArgInput" rows="5" placeholder="one complex number per line e.g.&#10;3+4i&#10;-2+i&#10;2-3i" data-i18n-placeholder="graph_arg_placeholder">3+4i
+-2+i
+2-3i</textarea>
+        <div class="graph-error" id="graphArgError"></div>
+      </div>
+
+      <div id="graphVectorsPanel" style="display:none;">
+        <textarea class="formula-search convert-input graph-data-textarea" id="graphVecInput" rows="5" placeholder="x,y per line e.g.&#10;3,2&#10;-1,4" data-i18n-placeholder="graph_vec_placeholder">3,2
+-1,4</textarea>
+        <div class="graph-error" id="graphVecError"></div>
+      </div>
+
+        <button class="pill-btn save-btn" id="graphShowBtn" type="button" data-i18n="graph_show_btn">Show Graph</button>
+      </div>
+
+      <!-- STEP 3 — the graph -->
+      <div id="graphStep3" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="graphBackToInputBtn" type="button">&larr; <span data-i18n="graph_back_edit">Edit functions</span></button>
+        </div>
+        <div class="formulas-title" id="graphStep3Title"></div>
+        <div class="formulas-subtitle" data-i18n="graph_step3_subtitle">Step 3 of 3 — your graph</div>
+        <div class="graph-error" id="graphStep3Error"></div>
+        <div class="graph-canvas-wrap">
+          <canvas id="graphCanvas" width="600" height="380"></canvas>
+          <canvas id="graph3DCanvas" width="600" height="380" style="display:none;"></canvas>
+        </div>
+        <div class="graph-legend" id="graphLegend"></div>
+      <div id="graphUnitCirclePanel" style="display:none;">
+        <input type="range" id="graphAngleSlider" min="0" max="360" value="45" class="graph-angle-slider">
+        <div class="graph-angle-readout" id="graphAngleReadout">
+          <span id="graphAngleDeg">45°</span>
+          <span class="graph-angle-values" id="graphAngleValues"></span>
+        </div>
+      </div>
+        <div class="graph-integral-value" id="graphIntValue"></div>
+        <div class="graph-3d-hint" id="graph3DHint" style="display:none;" data-i18n="graph_3d_hint">Drag to rotate the surface</div>
+        <div class="graph-table-wrap" id="graphTableWrap" style="display:none;"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-eqsolver">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="eqCard">
+
+      <!-- LIST VIEW (default) — pick which equation to solve -->
+      <div id="eqListView">
+        <div class="formulas-title" data-i18n="eq_title">Equation Solver</div>
+        <div class="formulas-subtitle" data-i18n="eq_subtitle">Step-by-step linear &amp; quadratic solutions — works fully offline</div>
+
+        <div class="subject-pills" id="eqModePills">
+          <button class="subject-pill" data-eqmode="linear" id="eqModeLinearBtn" data-i18n="eq_mode_linear">Linear (ax + b = c)</button>
+          <button class="subject-pill" data-eqmode="quadratic" id="eqModeQuadBtn" data-i18n="eq_mode_quadratic">Quadratic (ax² + bx + c = 0)</button>
+          <button class="subject-pill" data-eqmode="cubic">Cubic (ax³+bx²+cx+d=0)</button>
+          <button class="subject-pill" data-eqmode="biquadratic">Biquadratic (ax⁴+bx²+c=0)</button>
+          <button class="subject-pill" data-eqmode="sys2">System (2 variables)</button>
+          <button class="subject-pill" data-eqmode="sys3">System (3 variables)</button>
+          <button class="subject-pill" data-eqmode="exponential">Exponential (a·bˣ = c)</button>
+          <button class="subject-pill" data-eqmode="logarithmic">Logarithmic (a·log_b(x) = c)</button>
+          <button class="subject-pill" data-eqmode="absolute">Absolute Value (a|x|+b=c)</button>
+          <button class="subject-pill" data-eqmode="radical">Radical (a√x + b = c)</button>
+          <button class="subject-pill" data-eqmode="rational">Rational (a/x + b = c)</button>
+          <button class="subject-pill" data-eqmode="trig">Trigonometric (a·sin x = b)</button>
+          <button class="subject-pill" data-eqmode="quartic">Quartic (ax⁴+bx³+cx²+dx+e=0)</button>
+          <button class="subject-pill" data-eqmode="cosine">Cosine (a·cos x = b)</button>
+          <button class="subject-pill" data-eqmode="tangent">Tangent (a·tan x = b)</button>
+          <button class="subject-pill" data-eqmode="reciprocal">Reciprocal Quad. (ax + b/x = c)</button>
+          <button class="subject-pill" data-eqmode="cuberoot">Cube Root (a·∛x + b = c)</button>
+          <button class="subject-pill" data-eqmode="proportion">Proportion (a/b = c/x)</button>
+          <button class="subject-pill" data-eqmode="linearboth">Linear Both Sides (a(x+b)=c(x+d))</button>
+          <button class="subject-pill" data-eqmode="rationalcross">Rational Cross (a/(x+b)=c/(x+d))</button>
+          <button class="subject-pill" data-eqmode="directvar">Direct Variation (y = kx)</button>
+          <button class="subject-pill" data-eqmode="inversevar">Inverse Variation (y = k/x)</button>
+          <button class="subject-pill" data-eqmode="arithseq">Arithmetic Sequence (aₙ = a₁+(n−1)d)</button>
+          <button class="subject-pill" data-eqmode="geomseq">Geometric Sequence (aₙ = a₁·rⁿ⁻¹)</button>
+          <button class="subject-pill" data-eqmode="sincos">Sine+Cosine (a·sin x + b·cos x = c)</button>
+          <button class="subject-pill" data-eqmode="pythagorean">Pythagorean Theorem (c² = a² + b²)</button>
+          <button class="subject-pill" data-eqmode="slopeintercept">Slope-Intercept (y = mx + c)</button>
+          <button class="subject-pill" data-eqmode="percentage">Percentage (p% of x = y)</button>
+          <button class="subject-pill" data-eqmode="simpleinterest">Simple Interest (I = PRT/100)</button>
+          <button class="subject-pill" data-eqmode="compoundinterest">Compound Interest (A = P(1+r/100)ᵗ)</button>
+          <button class="subject-pill" data-eqmode="ohmslaw">Ohm's Law (V = IR)</button>
+          <button class="subject-pill" data-eqmode="electricpower">Electric Power (P = I²R)</button>
+          <button class="subject-pill" data-eqmode="workdone">Work Done (W = F·d)</button>
+          <button class="subject-pill" data-eqmode="power">Power (P = W/t)</button>
+          <button class="subject-pill" data-eqmode="newton2">Newton's 2nd Law (F = ma)</button>
+          <button class="subject-pill" data-eqmode="density">Density (ρ = m/V)</button>
+          <button class="subject-pill" data-eqmode="kinematicsv">Kinematics (v = u + at)</button>
+          <button class="subject-pill" data-eqmode="kinematicss">Kinematics (s = ut + ½at²)</button>
+          <button class="subject-pill" data-eqmode="kinematicsvs">Kinematics (v² = u² + 2as)</button>
+          <button class="subject-pill" data-eqmode="idealgas">Ideal Gas Law (PV = nRT)</button>
+          <button class="subject-pill" data-eqmode="molarity">Molarity (M = n/V)</button>
+          <button class="subject-pill" data-eqmode="circlearea">Circle Area (A = πr²)</button>
+          <button class="subject-pill" data-eqmode="circumference">Circumference (C = 2πr)</button>
+          <button class="subject-pill" data-eqmode="spherevolume">Sphere Volume (V = ⁴⁄₃πr³)</button>
+          <button class="subject-pill" data-eqmode="lawofcosines">Law of Cosines (c²=a²+b²−2ab·cosC)</button>
+          <button class="subject-pill" data-eqmode="radioactivedecay">Radioactive Decay (N = N₀e⁻ᵏᵗ)</button>
+          <button class="subject-pill" data-eqmode="halflife">Half-Life (N = N₀·(½)^(t/T))</button>
+          <button class="subject-pill" data-eqmode="freefall">Free Fall (h = ½gt²)</button>
+          <button class="subject-pill" data-eqmode="waveeq">Wave Equation (v = fλ)</button>
+          <button class="subject-pill" data-eqmode="lensformula">Lens Formula (1/f = 1/u + 1/v)</button>
+        </div>
+      </div>
+
+      <!-- DETAIL VIEW (opens after tapping an equation — its own page) -->
+      <div id="eqDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="eqDetailBackBtn">&larr; <span data-i18n="back_to_tools">Back</span></button>
+        </div>
+        <div class="formulas-title" id="eqDetailTitle"></div>
+
+        <div class="eq-input-row" id="eqDynamicInputs"></div>
+
+        <button class="pill-btn save-btn" id="eqSolveBtn" data-i18n="eq_solve">Solve</button>
+
+        <div class="eq-steps" id="eqStepsBox"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-matrix">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="matrixCard">
+
+      <!-- LIST VIEW (default) — every function on its own line -->
+      <div id="matrixListView">
+        <div class="formulas-title" data-i18n="matrix_title">Matrix Calculator</div>
+        <div class="formulas-subtitle" data-i18n="matrix_subtitle">Addition, multiplication, determinant, inverse &amp; more (2×2 to 4×4)</div>
+        <div class="subject-tool-list" id="matrixToolList"></div>
+      </div>
+
+      <!-- DETAIL VIEW (shown after clicking a function — its own page) -->
+      <div id="matrixDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="matrixDetailBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="matrixDetailTitle"></div>
+
+        <div class="subject-pills">
+          <button class="subject-pill active" data-msize="2" id="matrixSize2Btn">2 × 2</button>
+          <button class="subject-pill" data-msize="3" id="matrixSize3Btn">3 × 3</button>
+          <button class="subject-pill" data-msize="4" id="matrixSize4Btn">4 × 4</button>
+        </div>
+
+        <div class="matrix-pair-wrap">
+          <div class="matrix-block">
+            <div class="matrix-block-label" data-i18n="matrix_a_label">Matrix A</div>
+            <div class="matrix-grid" id="matrixGridA"></div>
+          </div>
+          <div class="matrix-block" id="matrixBBlock">
+            <div class="matrix-block-label" data-i18n="matrix_b_label">Matrix B</div>
+            <div class="matrix-grid" id="matrixGridB"></div>
+          </div>
+        </div>
+
+        <div class="matrix-scalar-wrap" id="matrixScalarBlock" style="display:none;">
+          <label for="matrixScalarInput" data-i18n="matrix_scalar_label">Scalar k =</label>
+          <input type="number" id="matrixScalarInput" value="2">
+        </div>
+
+        <div class="matrix-scalar-wrap" id="matrixPowerBlock" style="display:none;">
+          <label for="matrixPowerInput" data-i18n="matrix_power_label">Power n =</label>
+          <input type="number" id="matrixPowerInput" value="2" step="1">
+        </div>
+
+        <button class="pill-btn save-btn" id="matrixCalcBtn" data-i18n="matrix_calculate">Calculate</button>
+
+        <div class="matrix-result" id="matrixResultBox"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-programmer">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="programmerCard">
+      <div class="formulas-title" data-i18n="prog_title">Programmer Mode</div>
+      <div class="formulas-subtitle" data-i18n="prog_subtitle">Base conversions &amp; bitwise operations</div>
+
+      <div class="prog-base-row">
+        <input type="text" class="formula-search convert-input" id="progDecInput" placeholder="Decimal" data-i18n-placeholder="prog_dec_placeholder" value="0">
+      </div>
+      <div class="prog-base-grid">
+        <div class="prog-base-item">
+          <span class="prog-base-tag">BIN</span>
+          <input type="text" class="formula-search convert-input" id="progBinInput" value="0">
+        </div>
+        <div class="prog-base-item">
+          <span class="prog-base-tag">OCT</span>
+          <input type="text" class="formula-search convert-input" id="progOctInput" value="0">
+        </div>
+        <div class="prog-base-item">
+          <span class="prog-base-tag">HEX</span>
+          <input type="text" class="formula-search convert-input" id="progHexInput" value="0">
+        </div>
+      </div>
+      <div class="prog-error" id="progError"></div>
+
+      <div class="app-card-header" style="margin-top:18px;">
+        <h3 class="ai-saved-title" data-i18n="prog_width_title">Bit Width</h3>
+      </div>
+      <div class="subject-pills" id="progWidthPills">
+        <button class="subject-pill" data-width="8">8-bit</button>
+        <button class="subject-pill active" data-width="16">16-bit</button>
+        <button class="subject-pill" data-width="32">32-bit</button>
+      </div>
+
+      <div class="app-card-header" style="margin-top:18px;">
+        <h3 class="ai-saved-title" data-i18n="prog_bitwise_title">Bitwise Operations</h3>
+      </div>
+      <div class="eq-input-row">
+        <div class="eq-input-group">
+          <label data-i18n="prog_operand_a">A</label>
+          <input type="number" class="formula-search convert-input" id="progOpA" value="12">
+        </div>
+        <div class="eq-input-group">
+          <label data-i18n="prog_operand_b">B</label>
+          <input type="number" class="formula-search convert-input" id="progOpB" value="10">
+        </div>
+      </div>
+      <div class="subject-pills" id="progOpPills">
+        <button class="subject-pill active" data-bop="AND">AND</button>
+        <button class="subject-pill" data-bop="OR">OR</button>
+        <button class="subject-pill" data-bop="XOR">XOR</button>
+        <button class="subject-pill" data-bop="NAND">NAND</button>
+        <button class="subject-pill" data-bop="NOR">NOR</button>
+        <button class="subject-pill" data-bop="XNOR">XNOR</button>
+        <button class="subject-pill" data-bop="NOT">NOT A</button>
+        <button class="subject-pill" data-bop="SHL">A &lt;&lt; B</button>
+        <button class="subject-pill" data-bop="SHR">A &gt;&gt; B</button>
+        <button class="subject-pill" data-bop="ROL">ROL A,B</button>
+        <button class="subject-pill" data-bop="ROR">ROR A,B</button>
+        <button class="subject-pill" data-bop="MOD">A MOD B</button>
+      </div>
+      <div class="prog-bitwise-result" id="progBitwiseResult"></div>
+
+      <div class="app-card-header" style="margin-top:18px;">
+        <h3 class="ai-saved-title" data-i18n="prog_bitpos_title">Bit Manipulation</h3>
+      </div>
+      <div class="eq-input-row">
+        <div class="eq-input-group">
+          <label data-i18n="prog_bitpos_label">Position N</label>
+          <input type="number" class="formula-search convert-input" id="progBitPosN" value="0" min="0">
+        </div>
+      </div>
+      <div class="subject-pills" id="progBitPosPills">
+        <button class="subject-pill active" data-bitop="SET">SET</button>
+        <button class="subject-pill" data-bitop="CLEAR">CLEAR</button>
+        <button class="subject-pill" data-bitop="TOGGLE">TOGGLE</button>
+        <button class="subject-pill" data-bitop="TEST">TEST</button>
+      </div>
+      <div class="prog-bitwise-result" id="progBitPosResult"></div>
+
+      <div class="app-card-header" style="margin-top:18px;">
+        <h3 class="ai-saved-title" data-i18n="prog_tools_title">More Tools</h3>
+      </div>
+      <div class="subject-pills" id="progToolPills">
+        <button class="subject-pill active" data-tool="popcount">Bit Count</button>
+        <button class="subject-pill" data-tool="twos">2's Complement</button>
+        <button class="subject-pill" data-tool="gcdlcm">GCD / LCM</button>
+        <button class="subject-pill" data-tool="ascii">ASCII</button>
+        <button class="subject-pill" data-tool="byteswap">Byte Swap</button>
+        <button class="subject-pill" data-tool="pow2">Power of 2?</button>
+        <button class="subject-pill" data-tool="hamming">Hamming Dist.</button>
+        <button class="subject-pill" data-tool="range">Width Range</button>
+        <button class="subject-pill" data-tool="clz">Leading Zeros</button>
+        <button class="subject-pill" data-tool="ctz">Trailing Zeros</button>
+        <button class="subject-pill" data-tool="bitreverse">Bit Reverse</button>
+        <button class="subject-pill" data-tool="nibbleswap">Nibble Swap</button>
+        <button class="subject-pill" data-tool="parity">Parity</button>
+        <button class="subject-pill" data-tool="nextpow2">Next Power of 2</button>
+        <button class="subject-pill" data-tool="overflow">Add Overflow?</button>
+        <button class="subject-pill" data-tool="graycode">Gray Code</button>
+        <button class="subject-pill" data-tool="signextend">Sign Extend</button>
+        <button class="subject-pill" data-tool="custombase">Custom Base</button>
+      </div>
+      <div class="eq-input-row" id="progToolParamRow" style="display:none; margin-top:10px;">
+        <div class="eq-input-group">
+          <label id="progToolParamLabel" data-i18n="prog_param_from_width">From Width</label>
+          <input type="number" class="formula-search convert-input" id="progToolParam" value="8" min="1">
+        </div>
+      </div>
+      <div class="prog-bitwise-result" id="progToolResult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-stats">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="statsCard">
+      <div class="formulas-title" data-i18n="stats_title">Statistics</div>
+      <div class="formulas-subtitle" data-i18n="stats_subtitle">Mean, median, mode, variance, quartiles &amp; more from your data</div>
+
+      <textarea class="formula-search convert-input" id="statsDataInput" rows="3" placeholder="e.g. 4, 8, 15, 16, 23, 42" data-i18n-placeholder="stats_data_placeholder" style="resize:vertical; padding-left:14px; background-image:none;"></textarea>
+
+      <div class="stats-fn-row">
+        <label data-i18n="stats_fn_label">Calculate:</label>
+        <select class="formula-search convert-select" id="statsFunctionSelect">
+          <option value="all" data-i18n="stats_fn_all">All Statistics</option>
+          <option value="count" data-i18n="stats_count">Count</option>
+          <option value="sum" data-i18n="stats_sum">Sum</option>
+          <option value="mean" data-i18n="stats_mean">Mean</option>
+          <option value="median" data-i18n="stats_median">Median</option>
+          <option value="mode" data-i18n="stats_mode">Mode</option>
+          <option value="range" data-i18n="stats_range">Range</option>
+          <option value="minmax" data-i18n="stats_fn_minmax">Min &amp; Max</option>
+          <option value="stdPop" data-i18n="stats_std_pop">Std Dev (Population)</option>
+          <option value="stdSample" data-i18n="stats_std_sample">Std Dev (Sample)</option>
+          <option value="varPop" data-i18n="stats_var_pop">Variance (Population)</option>
+          <option value="varSample" data-i18n="stats_var_sample">Variance (Sample)</option>
+          <option value="cv" data-i18n="stats_cv">Coefficient of Variation</option>
+          <option value="quartiles" data-i18n="stats_fn_quartiles">Quartiles &amp; IQR (Q1, Q3, IQR)</option>
+          <option value="sumSquares" data-i18n="stats_sum_squares">Sum of Squares (Deviations)</option>
+          <option value="geoMean" data-i18n="stats_geo_mean">Geometric Mean</option>
+          <option value="harmMean" data-i18n="stats_harm_mean">Harmonic Mean</option>
+          <option value="midrange" data-i18n="stats_midrange">Midrange</option>
+          <option value="meanAbsDev" data-i18n="stats_mean_abs_dev">Mean Absolute Deviation</option>
+          <option value="medianAbsDev" data-i18n="stats_median_abs_dev">Median Absolute Deviation</option>
+          <option value="skewness" data-i18n="stats_skewness">Skewness</option>
+          <option value="kurtosis" data-i18n="stats_kurtosis">Excess Kurtosis</option>
+          <option value="sem" data-i18n="stats_sem">Standard Error of the Mean</option>
+          <option value="sumSqValues" data-i18n="stats_sum_sq_values">Sum of Squares (Σx²)</option>
+          <option value="rms" data-i18n="stats_rms">Root Mean Square</option>
+          <option value="ci95" data-i18n="stats_ci95">95% Confidence Interval (Mean)</option>
+          <option value="p10" data-i18n="stats_p10">10th Percentile (P10)</option>
+          <option value="p90" data-i18n="stats_p90">90th Percentile (P90)</option>
+          <option value="outlierCount" data-i18n="stats_outlier_count">Outlier Count (1.5×IQR rule)</option>
+        </select>
+      </div>
+
+      <button class="pill-btn save-btn" id="statsCalcBtn" data-i18n="stats_calculate">Calculate</button>
+
+      <div class="prog-error" id="statsError"></div>
+      <div class="stats-result-grid" id="statsResultGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-subjecttools">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="subjectToolsCard">
+
+      <!-- CATEGORY GRID VIEW (default) -->
+      <div id="subjectToolsCategoryView">
+        <div class="formulas-title" data-i18n="subjecttools_title">Subject Tools</div>
+        <div class="formulas-subtitle" data-i18n="subjecttools_subtitle">Chemistry, Physics, Biology & Commerce calculators built for your syllabus</div>
+        <div class="subject-grid" id="subjectToolsCategoryGrid"></div>
+        <div class="merit-links" id="chemLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Chemistry — full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="chemical-equation-balancer.html"><b>Equation Balancer</b><span>with atom check</span></a>
+            <a class="merit-link" href="molar-mass-calculator.html"><b>Molar Mass</b><span>breakdown &amp; % composition</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="calcLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Calculus — step by step</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="derivative-calculator.html"><b>Derivative</b><span>with every rule shown</span></a>
+            <a class="merit-link" href="integral-calculator.html"><b>Integral</b><span>indefinite &amp; definite</span></a>
+            <a class="merit-link" href="limit-calculator.html"><b>Limit</b><span>L&rsquo;H&ocirc;pital, infinity, one-sided</span></a>
+            <a class="merit-link" href="algebra-simplifier.html"><b>Algebra Simplifier</b><span>expand, factor, partial fractions</span></a>
+            <a class="merit-link" href="laplace-ode-solver.html"><b>Laplace &amp; ODE Solver</b><span>differential equations with steps</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="mathLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Math &amp; Science &mdash; full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="complex-number-calculator.html"><b>Complex Numbers</b><span>a + bi, polar form</span></a>
+            <a class="merit-link" href="vector-calculator.html"><b>Vectors</b><span>dot, cross, angle</span></a>
+            <a class="merit-link" href="hypothesis-test-calculator.html"><b>Hypothesis Tests</b><span>t, z, &chi;&sup2; with p-value</span></a>
+            <a class="merit-link" href="anova-calculator.html"><b>ANOVA</b><span>F-test &amp; table</span></a>
+            <a class="merit-link" href="correlation-regression-calculator.html"><b>Correlation &amp; Regression</b><span>r, best-fit line</span></a>
+            <a class="merit-link" href="truth-table-kmap.html"><b>Truth Table &amp; K-Map</b><span>SOP, POS, minterms</span></a>
+            <a class="merit-link" href="periodic-table.html"><b>Periodic Table</b><span>tap for details</span></a>
+            <a class="merit-link" href="trigonometry-cheat-sheet.html"><b>Trig Cheat Sheet</b><span>printable</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="physicsLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Physics &amp; Electronics &mdash; full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="projectile-motion-calculator.html"><b>Projectile Motion</b><span>range, height, time</span></a>
+            <a class="merit-link" href="resistor-calculator.html"><b>Resistors</b><span>series, parallel, colour code</span></a>
+            <a class="merit-link" href="physical-constants.html"><b>Constants</b><span>&amp; SI prefixes, tap to copy</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL LIST VIEW (shown after clicking a category — each tool on its own line) -->
+      <div id="subjectToolsListView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="subjectToolsListBackBtn">&larr; <span data-i18n="back_to_subjects">Back</span></button>
+        </div>
+        <div class="formulas-title" id="subjectToolsListTitle"></div>
+
+        <div class="subject-tool-list" id="subjectToolsList"></div>
+      </div>
+
+      <!-- TOOL DETAIL VIEW (shown after clicking a tool — its own page) -->
+      <div id="subjectToolsDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="subjectToolsBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="subjectToolsDetailTitle"></div>
+
+        <div id="subjectToolsBody"></div>
+        <button class="pill-btn save-btn" id="subjectToolsCalcBtn" data-i18n="tool_calculate">Calculate</button>
+        <div id="subjectToolsResult" class="stats-result-grid"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-timer">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="timerCard">
+      <div class="formulas-title" data-i18n="timer_title">Study Timer</div>
+      <div class="formulas-subtitle" data-i18n="timer_subtitle">Exam countdown or Pomodoro focus sessions — with break reminders</div>
+
+      <div class="subject-pills">
+        <button class="subject-pill active" data-timermode="pomodoro" id="timerModePomodoroBtn" data-i18n="timer_mode_pomodoro">Pomodoro</button>
+        <button class="subject-pill" data-timermode="countdown" id="timerModeCountdownBtn" data-i18n="timer_mode_countdown">Exam Countdown</button>
+      </div>
+
+      <div id="timerPomodoroSettings">
+        <div class="eq-input-row">
+          <div class="eq-input-group">
+            <label data-i18n="timer_focus_min">Focus (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerFocusMin" value="25" min="1" max="180">
+          </div>
+          <div class="eq-input-group">
+            <label data-i18n="timer_break_min">Break (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerBreakMin" value="5" min="1" max="60">
+          </div>
+        </div>
+        <div class="eq-input-row">
+          <div class="eq-input-group">
+            <label data-i18n="timer_long_break_min">Long break (min)</label>
+            <input type="number" class="formula-search convert-input" id="timerLongBreakMin" value="15" min="1" max="90">
+          </div>
+          <div class="eq-input-group">
+            <label data-i18n="timer_cycles_label">Cycles before long break</label>
+            <input type="number" class="formula-search convert-input" id="timerCyclesInput" value="4" min="1" max="12">
+          </div>
+        </div>
+      </div>
+
+      <div id="timerCountdownSettings" style="display:none;">
+        <div class="eq-input-group">
+          <label data-i18n="timer_countdown_min">Minutes</label>
+          <input type="number" class="formula-search convert-input" id="timerCountdownMin" value="60" min="1" max="600">
+        </div>
+      </div>
+
+      <div class="timer-display-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220">
+          <circle class="timer-ring-bg" cx="110" cy="110" r="98"></circle>
+          <circle class="timer-ring-progress" id="timerRingProgress" cx="110" cy="110" r="98"></circle>
+        </svg>
+        <div class="timer-display-text">
+          <div class="timer-time" id="timerTimeDisplay">25:00</div>
+          <div class="timer-phase" id="timerPhaseLabel" data-i18n="timer_phase_focus">Focus</div>
+          <div class="timer-cycle" id="timerCycleLabel"></div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="pill-btn save-btn" id="timerStartBtn" data-i18n="timer_start">Start</button>
+        <button class="pill-btn" id="timerPauseBtn" style="display:none;" data-i18n="timer_pause">Pause</button>
+        <button class="pill-btn" id="timerResetBtn" data-i18n="timer_reset">Reset</button>
+      </div>
+
+      <div class="timer-options-row">
+        <label class="timer-toggle-label">
+          <input type="checkbox" id="timerSoundToggle" checked>
+          <span data-i18n="timer_sound_alert">Sound alert</span>
+        </label>
+        <button class="pill-btn small" id="timerNotifyPermBtn" data-i18n="timer_enable_notify" style="display:none;">Enable Notifications</button>
+      </div>
+      <div class="timer-notify-note" id="timerNotifyNote"></div>
+
+      <div class="merit-links" id="studentLinks" style="margin-top:16px;">
+        <div class="merit-links-title">Time &amp; Study Tools</div>
+        <div class="merit-links-grid">
+          <a class="merit-link" href="attendance-calculator.html"><b>Attendance</b><span>leaves left</span></a>
+          <a class="merit-link" href="age-calculator.html"><b>Age</b><span>years, months, days</span></a>
+          <a class="merit-link" href="date-difference-calculator.html"><b>Date Difference</b><span>days between dates</span></a>
+          <a class="merit-link" href="word-counter.html"><b>Word Counter</b><span>&amp; reading time</span></a>
+          <a class="merit-link" href="image-to-pdf.html"><b>Image to PDF</b><span>photos &rarr; one PDF</span></a>
+          <a class="merit-link" href="compress-pdf.html"><b>Compress PDF</b><span>reduce file size</span></a>
+          <a class="merit-link" href="passport-photo-maker.html"><b>Passport Photo</b><span>AI background, print sheet</span></a>
+          <a class="merit-link" href="photo-resizer.html"><b>Photo Resizer</b><span>passport size, KB</span></a>
+          <a class="merit-link" href="merge-split-pdf.html"><b>Merge &amp; Split PDF</b><span>join, extract, delete pages</span></a>
+          <a class="merit-link" href="title-page-generator.html"><b>Title Page</b><span>assignment cover page</span></a>
+          <a class="merit-link" href="cv-builder.html"><b>CV Builder</b><span>resume as PDF</span></a>
+          <a class="merit-link" href="notes-todo.html"><b>Notes &amp; To-Do</b><span>homework list, offline</span></a>
+          <a class="merit-link" href="citation-generator.html"><b>Citation Generator</b><span>APA, MLA, Harvard</span></a>
+          <a class="merit-link" href="exam-planner.html"><b>Exam Planner</b><span>datesheet, countdown</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>/* Stand-ins keep the shared script safe if a panel element is ever missing. */
+(function(){var OK=["formulas", "convert", "percentage", "aisolver", "quiz", "graph", "eqsolver", "matrix", "programmer", "stats", "subjecttools", "timer"],C={},M={"formulaSubjectView":"div","classLinks":"div","subjectGrid":"div","formulaDetailView":"div","formulaBackBtn":"button","formulaDetailTitle":"h2","formulaSearch":"input","formulaList":"div","convertCategoryPills":"div","convertFrom":"input","convertFromUnit":"select","convertSwapBtn":"button","convertTo":"input","convertToUnit":"select","convertHint":"div","convertSteps":"div","convertAttribution":"div","meritLinks":"div","percentModeGrid":"div","legacyPercentPanels":"div","percentPanelBasic":"div","gradeSubjectList":"div","gradeAddSubjectBtn":"button","gradeResultBox":"div","savePercentBtn":"button","percentSaveNote":"div","percentPanelCgpa":"div","cgpaScale":"select","cgpaTable":"div","cgpaAddRow":"button","cgpaAddSemester":"button","cgpaResult":"div","saveCgpaBtn":"button","saveSemesterHistoryBtn":"button","shareCgpaImgBtn":"button","cgpaSaveNote":"div","cgpaSemesterBlock":"div","clearGpaHistoryBtn":"button","gpaTrendResult":"div","gpaHistoryList":"div","clearSavedBtn":"button","savedResultsList":"div","aiKeyBox":"div","aiApiKeyInput":"input","aiKeyToggleBtn":"button","aiKeyStatus":"div","aiSolverBox":"div","aiQuestionInput":"textarea","aiModePills":"div","aiModeQuickBtn":"button","aiModeDetailedBtn":"button","aiImageInput":"input","aiImagePickBtn":"button","aiVoiceBtn":"button","aiImageFilename":"span","aiImageClearBtn":"button","aiImagePreviewWrap":"div","aiImagePreview":"img","aiEditPhotoBtn":"button","aiSolveBtn":"button","aiRefreshBtn":"button","aiSaveBtn":"button","aiExplainSimpleBtn":"button","aiListenBtn":"button","aiTeachBtn":"button","aiWhatsappBtn":"button","aiResultBox":"div","aiSimpleExplainBox":"div","aiClearSavedBtn":"button","aiSavedSearchInput":"input","aiSavedList":"div","aiCropOverlay":"div","aiCropCloseBtn":"button","aiCropStage":"div","aiCropImg":"img","aiCropBox":"div","aiCropRotateLeftBtn":"button","aiCropRotateRightBtn":"button","aiCropResetBtn":"button","aiCropCancelBtn":"button","aiCropApplyBtn":"button","quizCard":"div","quizSubtitle":"div","quizModePills":"div","quizModeFormulaBtn":"button","quizModePracticeBtn":"button","quizModeFlashcardsBtn":"button","quizSetupScreen":"div","quizSubjectPills":"div","quizCountScreen":"div","quizBackBtn":"button","quizCountSubjectLabel":"div","quizCountNumberLabel":"div","quizDifficultyPills":"div","quizLengthLabel":"label","quizLengthSelect":"select","flashcardDueNote":"div","quizStartBtn":"button","quizEmptyNote":"div","quizPlayScreen":"div","quizProgressLabel":"span","quizScoreLabel":"span","quizProgressFill":"div","quizQuestionCat":"div","quizQuestionText":"div","quizOptionsList":"div","quizExplanationBox":"div","quizNextBtn":"button","quizQuitBtn":"button","quizResultScreen":"div","quizResultScoreText":"div","quizResultMsg":"div","quizRestartBtn":"button","quizWrongReviewWrap":"div","quizReviewToggleBtn":"button","quizWrongReviewList":"div","flashcardPlayScreen":"div","flashcardProgressLabel":"span","flashcardDueLabel":"span","flashcardProgressFill":"div","flashcardStage":"div","flashcardInner":"div","flashcardCat":"div","flashcardName":"div","flashcardCatBack":"div","flashcardExpr":"div","flashcardRateRow":"div","flashcardQuitBtn":"button","flashcardResultScreen":"div","flashcardResultScoreText":"div","flashcardResultMsg":"div","flashcardRestartBtn":"button","graphCard":"div","graphStep1":"div","graphTypeList":"div","graphModeFnBtn":"button","graphModeCircleBtn":"button","graphMode3DBtn":"button","graphModePolarBtn":"button","graphModeParametricBtn":"button","graphModeInequalityBtn":"button","graphModeImplicitBtn":"button","graphModeSlopeBtn":"button","graphModeContourBtn":"button","graphModeDataBtn":"button","graphModeScatterBtn":"button","graphModeLineBtn":"button","graphModeAreaBtn":"button","graphModePieBtn":"button","graphModeHistBtn":"button","graphModeBoxBtn":"button","graphModeNormalBtn":"button","graphModeBinomialBtn":"button","graphModeRegBtn":"button","graphModeArgandBtn":"button","graphModeVectorsBtn":"button","graphStep2":"div","graphBackToListBtn":"button","graphStep2Title":"div","graphFunctionPanel":"div","graphFnInput":"input","graphQuickBtns":"div","graphXMin":"input","graphXMax":"input","graphToolsRow":"div","graphShowSecond":"input","graphShowDeriv":"input","graphShowIntegral":"input","graphTableBtn":"button","graphFn2Input":"input","graphIntegralRow":"div","graphIntA":"input","graphIntB":"input","graphError":"div","graphCircleStartPanel":"div","graphCircleQuickBtns":"div","graph3DPanel":"div","graph3DFnInput":"input","graph3DQuickBtns":"div","graph3DError":"div","graphPolarPanel":"div","graphPolarFnInput":"input","graphPolarQuickBtns":"div","graphPolarThetaMax":"input","graphPolarError":"div","graphParametricPanel":"div","graphParamXInput":"input","graphParamYInput":"input","graphParamQuickBtns":"div","graphParamTMin":"input","graphParamTMax":"input","graphParamError":"div","graphInequalityPanel":"div","graphIneqInput":"input","graphIneqQuickBtns":"div","graphIneqXMin":"input","graphIneqXMax":"input","graphIneqError":"div","graphImplicitPanel":"div","graphImplicitInput":"input","graphImplicitQuickBtns":"div","graphImplicitMin":"input","graphImplicitMax":"input","graphImplicitError":"div","graphDataPanel":"div","graphDataInput":"textarea","graphDataBarBtn":"button","graphDataScatterBtn":"button","graphDataLineBtn":"button","graphDataAreaBtn":"button","graphDataError":"div","graphPiePanel":"div","graphPieInput":"textarea","graphPieError":"div","graphSlopePanel":"div","graphSlopeInput":"input","graphSlopeMin":"input","graphSlopeMax":"input","graphSlopeX0":"input","graphSlopeY0":"input","graphSlopeError":"div","graphContourPanel":"div","graphContourInput":"input","graphContourMin":"input","graphContourMax":"input","graphContourLevels":"input","graphContourError":"div","graphHistPanel":"div","graphHistInput":"textarea","graphHistBins":"input","graphHistError":"div","graphBoxPanel":"div","graphBoxInput":"textarea","graphBoxError":"div","graphNormalPanel":"div","graphNormMean":"input","graphNormSd":"input","graphNormError":"div","graphBinomialPanel":"div","graphBinN":"input","graphBinP":"input","graphBinError":"div","graphRegressionPanel":"div","graphRegInput":"textarea","graphRegError":"div","graphArgandPanel":"div","graphArgInput":"textarea","graphArgError":"div","graphVectorsPanel":"div","graphVecInput":"textarea","graphVecError":"div","graphShowBtn":"button","graphStep3":"div","graphBackToInputBtn":"button","graphStep3Title":"div","graphStep3Error":"div","graphCanvas":"canvas","graph3DCanvas":"canvas","graphLegend":"div","graphUnitCirclePanel":"div","graphAngleSlider":"input","graphAngleReadout":"div","graphAngleDeg":"span","graphAngleValues":"span","graphIntValue":"div","graph3DHint":"div","graphTableWrap":"div","eqCard":"div","eqListView":"div","eqModePills":"div","eqModeLinearBtn":"button","eqModeQuadBtn":"button","eqDetailView":"div","eqDetailBackBtn":"button","eqDetailTitle":"div","eqDynamicInputs":"div","eqSolveBtn":"button","eqStepsBox":"div","matrixCard":"div","matrixListView":"div","matrixToolList":"div","matrixDetailView":"div","matrixDetailBackBtn":"button","matrixDetailTitle":"div","matrixSize2Btn":"button","matrixSize3Btn":"button","matrixSize4Btn":"button","matrixGridA":"div","matrixBBlock":"div","matrixGridB":"div","matrixScalarBlock":"div","matrixScalarInput":"input","matrixPowerBlock":"div","matrixPowerInput":"input","matrixCalcBtn":"button","matrixResultBox":"div","programmerCard":"div","progDecInput":"input","progBinInput":"input","progOctInput":"input","progHexInput":"input","progError":"div","progWidthPills":"div","progOpA":"input","progOpB":"input","progOpPills":"div","progBitwiseResult":"div","progBitPosN":"input","progBitPosPills":"div","progBitPosResult":"div","progToolPills":"div","progToolParamRow":"div","progToolParamLabel":"label","progToolParam":"input","progToolResult":"div","statsCard":"div","statsDataInput":"textarea","statsFunctionSelect":"select","statsCalcBtn":"button","statsError":"div","statsResultGrid":"div","subjectToolsCard":"div","subjectToolsCategoryView":"div","subjectToolsCategoryGrid":"div","chemLinks":"div","calcLinks":"div","mathLinks":"div","physicsLinks":"div","subjectToolsListView":"div","subjectToolsListBackBtn":"button","subjectToolsListTitle":"div","subjectToolsList":"div","subjectToolsDetailView":"div","subjectToolsBackBtn":"button","subjectToolsDetailTitle":"div","subjectToolsBody":"div","subjectToolsCalcBtn":"button","subjectToolsResult":"div","timerCard":"div","timerModePomodoroBtn":"button","timerModeCountdownBtn":"button","timerPomodoroSettings":"div","timerFocusMin":"input","timerBreakMin":"input","timerLongBreakMin":"input","timerCyclesInput":"input","timerCountdownSettings":"div","timerCountdownMin":"input","timerRingProgress":"circle","timerTimeDisplay":"div","timerPhaseLabel":"div","timerCycleLabel":"div","timerStartBtn":"button","timerPauseBtn":"button","timerResetBtn":"button","timerSoundToggle":"input","timerNotifyPermBtn":"button","timerNotifyNote":"div","studentLinks":"div"},g=document.getElementById.bind(document);function mk(i){return C[i]||(C[i]=document.createElement(M[i]))}document.getElementById=function(i){var e=g(i);if(e||!Object.prototype.hasOwnProperty.call(M,i))return e;return mk(i)};Object.keys(M).forEach(function(i){if(/^[A-Za-z_$][\w$]*$/.test(i)&&!(i in window)){try{Object.defineProperty(window,i,{configurable:true,get:function(){return g(i)||mk(i)},set:function(v){Object.defineProperty(window,i,{configurable:true,writable:true,value:v})}})}catch(e){}}})})();</script>
 <script src="future.js"></script>
 <script src="i18n.js"></script>
 <script src="script.js"></script>
