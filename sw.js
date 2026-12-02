@@ -12,11 +12,23 @@
 /* Bump this version string every time you deploy
    a new version of the app so old caches get
    cleared and users pick up the update. */
-const CACHE_VERSION = 'calvo-cache-v121';
+const CACHE_VERSION = 'calvo-cache-v122';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './panels/formulas.html',
+  './panels/convert.html',
+  './panels/percentage.html',
+  './panels/aisolver.html',
+  './panels/quiz.html',
+  './panels/graph.html',
+  './panels/eqsolver.html',
+  './panels/matrix.html',
+  './panels/programmer.html',
+  './panels/stats.html',
+  './panels/subjecttools.html',
+  './panels/timer.html',
   './style.css',
   './premium.css',
   './light-theme.css',
@@ -210,7 +222,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match(req, { ignoreSearch: true })).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }

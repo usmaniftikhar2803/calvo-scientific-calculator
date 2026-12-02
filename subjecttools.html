@@ -1,0 +1,74 @@
+<section class="tab-panel" id="tab-subjecttools">
+  <div class="formulas-wrap">
+    <div class="formulas-card" id="subjectToolsCard">
+
+      <!-- CATEGORY GRID VIEW (default) -->
+      <div id="subjectToolsCategoryView">
+        <div class="formulas-title" data-i18n="subjecttools_title">Subject Tools</div>
+        <div class="formulas-subtitle" data-i18n="subjecttools_subtitle">Chemistry, Physics, Biology & Commerce calculators built for your syllabus</div>
+        <div class="subject-grid" id="subjectToolsCategoryGrid"></div>
+        <div class="merit-links" id="chemLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Chemistry — full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="chemical-equation-balancer.html"><b>Equation Balancer</b><span>with atom check</span></a>
+            <a class="merit-link" href="molar-mass-calculator.html"><b>Molar Mass</b><span>breakdown &amp; % composition</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="calcLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Calculus — step by step</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="derivative-calculator.html"><b>Derivative</b><span>with every rule shown</span></a>
+            <a class="merit-link" href="integral-calculator.html"><b>Integral</b><span>indefinite &amp; definite</span></a>
+            <a class="merit-link" href="limit-calculator.html"><b>Limit</b><span>L&rsquo;H&ocirc;pital, infinity, one-sided</span></a>
+            <a class="merit-link" href="algebra-simplifier.html"><b>Algebra Simplifier</b><span>expand, factor, partial fractions</span></a>
+            <a class="merit-link" href="laplace-ode-solver.html"><b>Laplace &amp; ODE Solver</b><span>differential equations with steps</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="mathLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Math &amp; Science &mdash; full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="complex-number-calculator.html"><b>Complex Numbers</b><span>a + bi, polar form</span></a>
+            <a class="merit-link" href="vector-calculator.html"><b>Vectors</b><span>dot, cross, angle</span></a>
+            <a class="merit-link" href="hypothesis-test-calculator.html"><b>Hypothesis Tests</b><span>t, z, &chi;&sup2; with p-value</span></a>
+            <a class="merit-link" href="anova-calculator.html"><b>ANOVA</b><span>F-test &amp; table</span></a>
+            <a class="merit-link" href="correlation-regression-calculator.html"><b>Correlation &amp; Regression</b><span>r, best-fit line</span></a>
+            <a class="merit-link" href="truth-table-kmap.html"><b>Truth Table &amp; K-Map</b><span>SOP, POS, minterms</span></a>
+            <a class="merit-link" href="periodic-table.html"><b>Periodic Table</b><span>tap for details</span></a>
+            <a class="merit-link" href="trigonometry-cheat-sheet.html"><b>Trig Cheat Sheet</b><span>printable</span></a>
+          </div>
+        </div>
+        <div class="merit-links" id="physicsLinks" style="margin-top:14px;">
+          <div class="merit-links-title">Physics &amp; Electronics &mdash; full-page tools</div>
+          <div class="merit-links-grid">
+            <a class="merit-link" href="projectile-motion-calculator.html"><b>Projectile Motion</b><span>range, height, time</span></a>
+            <a class="merit-link" href="resistor-calculator.html"><b>Resistors</b><span>series, parallel, colour code</span></a>
+            <a class="merit-link" href="physical-constants.html"><b>Constants</b><span>&amp; SI prefixes, tap to copy</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOL LIST VIEW (shown after clicking a category — each tool on its own line) -->
+      <div id="subjectToolsListView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="subjectToolsListBackBtn">&larr; <span data-i18n="back_to_subjects">Back</span></button>
+        </div>
+        <div class="formulas-title" id="subjectToolsListTitle"></div>
+
+        <div class="subject-tool-list" id="subjectToolsList"></div>
+      </div>
+
+      <!-- TOOL DETAIL VIEW (shown after clicking a tool — its own page) -->
+      <div id="subjectToolsDetailView" style="display:none;">
+        <div class="formula-detail-header">
+          <button class="subject-back-btn" id="subjectToolsBackBtn">&larr; <span data-i18n="back_to_tools">Back to tools</span></button>
+        </div>
+        <div class="formulas-title" id="subjectToolsDetailTitle"></div>
+
+        <div id="subjectToolsBody"></div>
+        <button class="pill-btn save-btn" id="subjectToolsCalcBtn" data-i18n="tool_calculate">Calculate</button>
+        <div id="subjectToolsResult" class="stats-result-grid"></div>
+      </div>
+
+    </div>
+  </div>
+</section>

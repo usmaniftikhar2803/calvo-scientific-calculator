@@ -777,6 +777,8 @@ function syncPopupHistory() {
 });
 
 function navigateToTab(tabName, remember) {
+  // Tools other than Home / Calculator / History load on demand: open them as index.html?tab=NAME
+  if (tabName !== 'home' && !document.getElementById('tab-' + tabName)) { location.href = 'index.html?tab=' + encodeURIComponent(tabName); return; }
   // Opening a tool from outside always starts at its first screen, so the
   // history entries and the visible screen can never disagree.
   resetSubScreens(tabName);
@@ -1014,11 +1016,9 @@ document.addEventListener('click', (e) => {
   window.scrollTo(0, 0);
 });
 
-// Everyone (new or returning) lands on the Home screen first. Search-engine
-// bots get the Calculator instead, so Google still indexes the real tool.
+// Everyone (new or returning, people and crawlers alike) lands on the Home screen first.
 let restoredTab = 'home';
 try {
-  if (/bot|crawl|spider|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) restoredTab = 'calc';
 } catch (e) {}
 // Back/forward from another page of the site: reopen the tool the person left,
 // instead of dropping them on Home.
