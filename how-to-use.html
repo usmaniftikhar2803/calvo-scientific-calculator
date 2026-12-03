@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Safety net: send any plain-http visit on the live domain to https -->
+<script>if(location.protocol==='http:'&&/(^|\.)calvoscientificcalculator\.online$/.test(location.hostname)){location.replace('https:'+location.href.substring(location.protocol.length));}</script>
+<!-- Google Consent Mode v2: analytics/ads storage denied by default in EEA, UK & Switzerland until the user consents via Funding Choices -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGM4SCN6WZ"></script>
 <script>
@@ -16,6 +30,19 @@
 <meta name="description" content="Learn what every button on Calvo's scientific calculator does — SHIFT/ALPHA functions, trigonometry, memory keys, and more, explained simply for students.">
 <meta name="keywords" content="how to use scientific calculator, calculator button guide, SHIFT ALPHA keys, fx-991 button guide">
 <link rel="canonical" href="https://calvoscientificcalculator.online/how-to-use.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calvoscientificcalculator.online/how-to-use.html">
+<meta property="og:title" content="How to Use — Button Guide | Calvo Scientific Calculator">
+<meta property="og:description" content="Learn what every button on Calvo's scientific calculator does — SHIFT/ALPHA functions, trigonometry, memory keys, and more, explained simply for students.">
+<meta property="og:site_name" content="Calvo">
+<meta property="og:image" content="https://calvoscientificcalculator.online/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to Use — Button Guide | Calvo Scientific Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Use — Button Guide | Calvo Scientific Calculator">
+<meta name="twitter:description" content="Learn what every button on Calvo's scientific calculator does — SHIFT/ALPHA functions, trigonometry, memory keys, and more, explained simply for students.">
+<meta name="twitter:image" content="https://calvoscientificcalculator.online/og-banner.png">
 <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
