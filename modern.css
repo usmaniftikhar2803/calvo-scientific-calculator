@@ -18,6 +18,8 @@ html:not([data-theme]) {
   /* calculator "=" key and highlights become gold (second brand colour) */
   --key-orange-top: #ffd36e; --key-orange-bot: #ffb52e; --key-orange-shadow: #b27a0c; --key-orange-text: #1a1205;
   --offline-bg: #0b6b52;
+  /* SHIFT / ALPHA keys: deep emerald with white text (was purple + yellow) */
+  --key-purple-top: #1fb98a; --key-purple-bot: #0f8f6a; --key-purple-shadow: #09664c; --key-purple-text: #ffffff;
 }
 html { color-scheme: dark; }
 html[data-mode="light"] { color-scheme: light; }
@@ -30,7 +32,7 @@ html:not([data-mode="light"]) body {
     #070b12;
 }
 html:not([data-mode="light"]):not([data-theme]) #tab-home::after {
-  background: radial-gradient(circle at 60% 60%, rgba(255,194,75,.16), transparent 62%);
+  background: radial-gradient(circle at 60% 60%, rgba(40,120,210,.16), transparent 62%);
 }
 
 /* ---------- 3. Top bar ---------- */
@@ -127,3 +129,100 @@ html[data-mode="light"] .m-results { background: #fff; }
   body.m-has-bnav { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .m-bnav, .m-search-box { transition: none; } }
+
+/* ==========================================================
+   8. HOME REDESIGN — bento grid + student toolkit
+   ========================================================== */
+#tab-home .home-primary.bento {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(132px, auto);
+  gap: 14px; margin-top: 34px;
+}
+#tab-home .bento .bt {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  gap: 4px; padding: 22px; min-height: 132px; border-radius: 26px; text-align: left; text-decoration: none; cursor: pointer;
+  color: #fff; font-family: 'Inter', system-ui, sans-serif;
+  background: #0c131d; border: 1px solid rgba(255,255,255,.08); box-shadow: none;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+#tab-home .bento .bt:hover, #tab-home .bento .bt:focus-visible {
+  transform: translateY(-3px); border-color: rgba(var(--p-amber-rgb),.6); outline: none;
+  box-shadow: 0 18px 44px rgba(var(--p-amber-rgb),.12);
+}
+#tab-home .bento .bt b { font-family: var(--p-display, 'Inter', sans-serif); font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; }
+#tab-home .bento .bt small { font-size: .82rem; line-height: 1.4; color: #93a3a0; padding-right: 0; max-width: 30ch; }
+#tab-home .bento .bt-ic {
+  position: static; flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; margin: 0 0 auto 0;
+  color: rgb(var(--p-amber-rgb)); background: rgba(var(--p-amber-rgb),.12); border: 1px solid rgba(var(--p-amber-rgb),.28); box-shadow: none;
+}
+#tab-home .bento .bt-tag {
+  position: absolute; top: 22px; right: 22px; padding: 4px 10px; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: rgb(var(--m-gold-rgb, 255,194,75)); background: rgba(var(--m-gold-rgb, 255,194,75),.12); border: 1px solid rgba(var(--m-gold-rgb, 255,194,75),.3);
+}
+#tab-home .bento .home-arrow { position: absolute; right: 20px; bottom: 20px; font-size: 1.1rem; opacity: .55; color: rgb(var(--p-amber-rgb)); }
+#tab-home .bento .bt:hover .home-arrow { opacity: 1; transform: translateX(3px); }
+
+/* layout */
+#tab-home .bento .bt-sci   { grid-column: 1 / 3; grid-row: 1 / 3; min-height: 280px; background: radial-gradient(120% 90% at 0% 0%, rgba(var(--p-amber-rgb),.16), transparent 60%), #0c131d; }
+#tab-home .bento .bt-ai    { grid-column: 3 / 5; grid-row: 1; background: linear-gradient(135deg, #5eeac0 0%, #2dd4a0 55%, #12b886 100%); border-color: transparent; color: #04140e; }
+#tab-home .bento .bt-ai small { color: rgba(4,20,14,.72); }
+#tab-home .bento .bt-ai .bt-ic { color: #04140e; background: rgba(4,20,14,.12); border-color: rgba(4,20,14,.2); }
+#tab-home .bento .bt-ai .bt-tag { color: #04140e; background: rgba(4,20,14,.12); border-color: rgba(4,20,14,.22); }
+#tab-home .bento .bt-ai .home-arrow { color: #04140e; opacity: .7; }
+#tab-home .bento .bt-ai:hover { border-color: transparent; box-shadow: 0 20px 50px rgba(45,212,160,.35); }
+#tab-home .bento .bt-form  { grid-column: 3; grid-row: 2; }
+#tab-home .bento .bt-form .bt-ic { color: #ffc24b; background: rgba(255,194,75,.12); border-color: rgba(255,194,75,.3); }
+#tab-home .bento .bt-cgpa  { grid-column: 4; grid-row: 2; }
+#tab-home .bento .bt-basic { grid-column: 1 / 3; grid-row: 3; min-height: 112px; }
+#tab-home .bento .bt-conv  { grid-column: 3 / 5; grid-row: 3; min-height: 112px; }
+#tab-home .bento .bt-basic b, #tab-home .bento .bt-conv b { margin-left: 0; }
+
+/* decorative mini keypad on the big calculator tile */
+#tab-home .bento .bt-keys { position: absolute; right: 20px; top: 66px; width: min(54%, 270px); display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; opacity: .95; pointer-events: none; }
+#tab-home .bento .bt-keys i {
+  display: grid; place-items: center; height: 34px; border-radius: 10px; font: 600 .78rem 'JetBrains Mono', monospace; font-style: normal;
+  color: #b9c6c3; background: #162131; border: 1px solid rgba(255,255,255,.06); box-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+#tab-home .bento .bt-keys i:nth-child(-n+6) { color: #5eeac0; }
+#tab-home .bento .bt-keys i.eq { grid-column: span 1; color: #1a1205; background: linear-gradient(180deg,#ffd36e,#ffb52e); border: 0; }
+#tab-home .bento .bt-sci b { font-size: 1.55rem; }
+
+/* student toolkit pills */
+.m-kit { margin-top: 26px; }
+.m-kit-title { font: 700 .72rem 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #ffc24b; margin: 0 0 12px 4px; }
+.m-kit-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.m-kit-row a {
+  display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; text-decoration: none; color: #dfe9e6;
+  font: 600 .88rem 'Inter', sans-serif; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.m-kit-row a:hover { background: rgba(var(--p-amber-rgb),.12); border-color: rgba(var(--p-amber-rgb),.5); color: #fff; transform: translateY(-1px); }
+
+/* calmer hero: drop the drifting colour blobs, keep one soft glow */
+html:not([data-mode="light"]) #tab-home::before { opacity: .28; animation: none; }
+html:not([data-mode="light"]) #tab-home::after  { opacity: .18; animation: none; }
+
+/* section titles */
+#tab-home .home-all-title { font-family: var(--p-display, 'Inter', sans-serif); font-size: 1.5rem; letter-spacing: -.02em; border-bottom: 0; padding-bottom: 0; margin-top: 56px; }
+
+@media (max-width: 760px) {
+  #tab-home .home-primary.bento { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; grid-auto-rows: auto; }
+  #tab-home .bento .bt { padding: 18px; min-height: 128px; border-radius: 22px; }
+  #tab-home .bento .bt-sci   { grid-column: 1 / 3; grid-row: auto; min-height: 210px; }
+  #tab-home .bento .bt-ai    { grid-column: 1 / 3; grid-row: auto; }
+  #tab-home .bento .bt-form  { grid-column: 1; grid-row: auto; }
+  #tab-home .bento .bt-cgpa  { grid-column: 2; grid-row: auto; }
+  #tab-home .bento .bt-basic { grid-column: 1; grid-row: auto; min-height: 128px; }
+  #tab-home .bento .bt-conv  { grid-column: 2; grid-row: auto; min-height: 128px; }
+  #tab-home .bento .bt-ic { width: 42px; height: 42px; }
+  #tab-home .bento .bt-keys { top: 64px; right: 16px; width: 46%; gap: 5px; }
+  #tab-home .bento .bt-keys i { height: 28px; font-size: .68rem; border-radius: 8px; }
+  #tab-home .bento .bt small { max-width: none; font-size: .78rem; }
+  #tab-home .bento .bt-sci small { max-width: 24ch; }
+  #tab-home .bento .bt b { font-size: 1.05rem; }
+  .m-kit-row { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+  .m-kit-row::-webkit-scrollbar { display: none; }
+  .m-kit-row a { white-space: nowrap; flex: 0 0 auto; }
+  /* hero: shorter on phones */
+  #tab-home .p-proof { display: none; }
+  #tab-home .p-scene { display: none; }
+}
