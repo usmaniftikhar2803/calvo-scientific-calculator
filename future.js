@@ -22,7 +22,7 @@ function intro(){
  var old=document.body.style.overflow;document.body.style.overflow='hidden';
  var x=cv.getContext('2d'),W,H,dpr=mob?1:Math.min(devicePixelRatio||1,2),G='+-\u00D7\u00F7=\u221A\u03C0\u222B\u03A3\u03B8\u221E%x\u00B2\u0394'.split(''),P=[],t0=performance.now(),boom=false,done=false,go=false;
  function rs(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}rs();
- for(var n=0;n<(mob?26:110);n++){var a=Math.random()*6.283,r=Math.max(W,H)*(.55+Math.random()*.5);P.push({x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,g:G[n%G.length],s:(14+Math.random()*22)*dpr,v:0,a:a,h:Math.random()});var q=P[P.length-1],c=document.createElement('canvas'),k=c.getContext('2d');c.width=c.height=Math.ceil(q.s*1.5);k.font='700 '+q.s+'px JetBrains Mono,monospace';k.textBaseline='top';k.fillStyle=q.h>.6?'#8ff2d4':q.h>.3?'#fff':'#2dd4a0';k.fillText(q.g,2,2);q.c=c}
+ for(var n=0;n<(mob?26:110);n++){var a=Math.random()*6.283,r=Math.max(W,H)*(.55+Math.random()*.5);P.push({x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,g:G[n%G.length],s:(14+Math.random()*22)*dpr,v:0,a:a,h:Math.random()});var q=P[P.length-1],c=document.createElement('canvas'),k=c.getContext('2d');c.width=c.height=Math.ceil(q.s*1.5);k.font='700 '+q.s+'px JetBrains Mono,monospace';k.textBaseline='top';k.fillStyle=q.h>.6?'#ffb066':q.h>.3?'#fff':'#ff8a1f';k.fillText(q.g,2,2);q.c=c}
  function start(){if(go||done)return;go=true;s.classList.add('go');t0=performance.now()}
  function arm(){requestAnimationFrame(function(){requestAnimationFrame(start)})}
  start(); /* play immediately: no waiting for the page to finish loading */
@@ -35,7 +35,7 @@ function intro(){
   P.forEach(function(p){if(!boom){p.v+=.05*dpr;var dx=W/2-p.x,dy=H/2-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*p.v*(d/(Math.max(W,H)*.35)+.35)*3;p.y+=dy/d*p.v*(d/(Math.max(W,H)*.35)+.35)*3;x.globalAlpha=Math.min(.8,t/1.2)}
    else{p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;x.globalAlpha=Math.max(0,.9-(t-1.55)*.9)}
    x.drawImage(p.c,p.x,p.y)});
-  if(boom&&!mob){x.globalAlpha=Math.max(0,.7-shock/Math.max(W,H));x.strokeStyle='#5eeac0';x.lineWidth=3*dpr;x.beginPath();x.arc(W/2,H/2,shock,0,6.283);x.stroke()}
+  if(boom&&!mob){x.globalAlpha=Math.max(0,.7-shock/Math.max(W,H));x.strokeStyle='#ff9a3a';x.lineWidth=3*dpr;x.beginPath();x.arc(W/2,H/2,shock,0,6.283);x.stroke()}
   if(t>2.5)end();else requestAnimationFrame(f)})(t0);
 }
 /* intro plays on every visit (skipped only for people who enabled 'reduce motion') */
