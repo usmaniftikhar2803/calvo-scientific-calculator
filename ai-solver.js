@@ -384,6 +384,24 @@
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
+  /* Defence-in-depth: saved answers come from localStorage, so never inject them
+     as raw HTML. Keep only the harmless layout tags/classes formatAnswer() produces. */
+  function sanitizeSavedHtml(html) {
+    const ALLOWED = { DIV: 1, SPAN: 1, P: 1, UL: 1, LI: 1, BR: 1 };
+    const doc = new DOMParser().parseFromString('<body>' + String(html) + '</body>', 'text/html');
+    (function clean(node) {
+      Array.from(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) return;
+        if (child.nodeType !== 1 || !ALLOWED[child.tagName]) { child.remove(); return; }
+        Array.from(child.attributes).forEach(function (at) {
+          if (at.name !== 'class' || /[^\w\s-]/.test(at.value)) child.removeAttribute(at.name);
+        });
+        clean(child);
+      });
+    })(doc.body);
+    return doc.body.innerHTML;
+  }
+
   function formatSavedTime(ts) {
     try {
       const d = new Date(ts);
@@ -420,7 +438,7 @@
         `<div class="ai-saved-question">${escapeHtml(item.question)}</div>` +
         (item.answerText ? `<div class="ai-saved-answer">${escapeHtml(item.answerText)}</div>` : '') +
         `<div class="ai-saved-time">${escapeHtml(formatSavedTime(item.time))}</div>` +
-        (item.answerHtml ? `<div class="ai-saved-full-steps" style="display:none;">${item.answerHtml}</div>` : '');
+        (item.answerHtml ? `<div class="ai-saved-full-steps" style="display:none;">${sanitizeSavedHtml(item.answerHtml)}</div>` : '');
       div.querySelector('.ai-saved-delete').addEventListener('click', (e) => {
         e.stopPropagation();
         // Delete by identity (time+question) rather than filtered index,
