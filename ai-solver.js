@@ -541,18 +541,24 @@
     let response = null, data = null, lastErrText = '', sawBusy = false;
     for (let i = 0; i < GEMINI_MODELS.length; i++) {
       for (let attempt = 0; attempt < 2; attempt++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 20000); // never hang more than 20s per try
         try {
           response = await fetch(GEMINI_ENDPOINT_FOR(GEMINI_MODELS[i]), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
             body: JSON.stringify(body),
+            signal: ctrl.signal,
           });
+          data = await response.json().catch(() => null);
         } catch (e) {
           response = null; data = null;
-          if (attempt === 0) { await wait(800); continue; }
+          if (e && e.name === 'AbortError') { sawBusy = true; break; } // timed out -> next model
+          if (attempt === 0) { clearTimeout(timer); await wait(800); continue; }
           break;
+        } finally {
+          clearTimeout(timer);
         }
-        data = await response.json().catch(() => null);
         if (response.ok) return { response, data, lastErrText: '' };
         lastErrText = (data && data.error && data.error.message) || '';
         const st = response.status;
