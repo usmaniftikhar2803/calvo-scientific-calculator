@@ -157,3 +157,14 @@ html[data-mode="light"] body .btn.ghost { color: #1a1d2b; background: #fff; bord
 
 @media (max-width: 640px) { html body .doc { padding: 26px 18px; border-radius: 22px; } html body .topbar { top: 6px; } }
 @media (prefers-reduced-motion: reduce) { html body .btn, html body .related a { transition: none; } }
+
+/* ---------- Mobile bottom bar: docked to the screen edge (nothing shows underneath) ---------- */
+@media (max-width: 760px) {
+  html body .cm-bnav {
+    left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; border-width: 1px 0 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 4px;
+    background: rgba(18,18,24,.96); box-shadow: 0 -10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  html body.cm-has-bnav { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+html[data-mode="light"] body .cm-bnav { background: rgba(255,255,255,.97); box-shadow: 0 -8px 24px rgba(30,40,80,.14); }
