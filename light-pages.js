@@ -1,3 +1,4 @@
+(function(){try{if(!document.querySelector('link[href*="calvo-modern.css"]'))document.write('<link rel="stylesheet" href="/calvo-modern.css?v=1">');}catch(e){}})();
 /* Applies the saved light/dark choice AND colour theme (both set from the main
    app menu) to tool, formula and blog pages. Runs before the page paints, so
    there is no flash. Dark + default theme = does nothing. */

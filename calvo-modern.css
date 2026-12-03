@@ -1,0 +1,119 @@
+/* ==========================================================
+   CALVO — modern look for every inner page (tools, blog, about, legal).
+   Loaded by light-pages.js. Home page uses calvo3d-ui.css.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&display=swap');
+
+html body {
+  --m-a: var(--brand-orange, #ff8a1f);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(700px 420px at 12% -5%, rgba(var(--p-amber-rgb,255,138,31),.16), transparent 65%),
+    radial-gradient(620px 420px at 92% 8%, rgba(80,140,255,.13), transparent 65%),
+    radial-gradient(600px 400px at 50% 105%, rgba(176,110,255,.10), transparent 65%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 36px 36px,
+    #0c0c10;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top bar: floating glass pill ---------- */
+html body .topbar {
+  position: sticky; top: 10px; z-index: 50; max-width: 820px; padding: 9px 12px 9px 18px; margin-bottom: 26px;
+  border-radius: 999px; font-family: 'Inter', sans-serif;
+  background: rgba(24,24,30,.72); border: 1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.4);
+}
+html body .brand { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; gap: 11px; }
+html body .brand-dot {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(145deg, #ffb347, #ff8a1f 55%, #e66a00);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 3px 0 #a84e00, 0 8px 14px rgba(255,138,31,.35);
+  position: relative;
+}
+html body .brand-dot::after { content: '=x'; position: absolute; inset: 0; display: grid; place-items: center; font: 800 .62rem 'JetBrains Mono', monospace; color: #fff; text-shadow: 0 1px 0 rgba(120,50,0,.6); }
+html body .back, html body .topbar-links a {
+  font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #d8d4c8; transition: background .15s, border-color .15s, color .15s;
+}
+html body .back:hover, html body .topbar-links a:hover { background: rgba(var(--p-amber-rgb,255,138,31),.18); border-color: var(--m-a); color: #fff; }
+
+/* ---------- Main card ---------- */
+html body .doc {
+  max-width: 820px; padding: 38px 34px; border-radius: 28px;
+  background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02) 40%, rgba(0,0,0,.18)), rgba(22,22,27,.78);
+  border: 1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 28px 60px rgba(0,0,0,.45);
+}
+html body h1, html body .doc-title {
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 4.2vw, 2.4rem); letter-spacing: -.03em; line-height: 1.12;
+  background: linear-gradient(100deg, #fff5e4, #ffc27a 55%, #ff8a1f); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+html body h1 span { -webkit-text-fill-color: transparent; }
+html body h2 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; letter-spacing: -.015em; font-size: 1.25rem; color: #f4efe4; }
+html body h3 { font-family: 'Inter', sans-serif; font-weight: 700; color: #ece7da; }
+html body .lead, html body .doc p, html body .doc li { font-family: 'Inter', sans-serif; font-size: .96rem; line-height: 1.8; color: #b4aea0; }
+html body .doc a { color: #ffa94d; text-decoration-color: rgba(255,169,77,.4); text-underline-offset: 3px; }
+html body .doc a:hover { color: #ffd199; }
+html body .doc-meta, html body .byline { font-family: 'Inter', sans-serif; color: #8d8777; }
+
+/* ---------- Tool panel, inputs ---------- */
+html body .tool {
+  padding: 22px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.2));
+  border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 0 rgba(0,0,0,.35), 0 18px 30px rgba(0,0,0,.35);
+}
+html body input, html body select, html body textarea {
+  font-family: 'Inter', sans-serif; font-size: .98rem; color: #f4efe4; padding: 12px 14px; border-radius: 14px;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12); outline: 0;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.35); transition: border-color .15s, box-shadow .15s;
+}
+html body input:focus, html body select:focus, html body textarea:focus { border-color: var(--m-a); box-shadow: inset 0 2px 5px rgba(0,0,0,.3), 0 0 0 4px rgba(var(--p-amber-rgb,255,138,31),.2); }
+html body label, html body .f label { font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 600; color: #a39d8c; }
+
+/* ---------- Buttons ---------- */
+html body .btn {
+  font-family: 'Inter', sans-serif; font-weight: 700; font-size: .95rem; padding: 12px 22px; border-radius: 14px; border: 0; cursor: pointer; color: #1b1206;
+  background: linear-gradient(145deg, #ffc27a, #ff8a1f 60%, #f0700a);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 #a84e00, 0 12px 20px rgba(255,138,31,.28);
+  transition: transform .12s, box-shadow .12s, filter .15s;
+}
+html body .btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 6px 0 #a84e00, 0 16px 26px rgba(255,138,31,.34); }
+html body .btn:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 1px 0 #a84e00; }
+html body .btn.ghost { color: #f0ebdd; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+html body .btn.ghost:hover { border-color: var(--m-a); background: rgba(var(--p-amber-rgb,255,138,31),.14); }
+
+/* ---------- Results, stats, notes ---------- */
+html body .stats { gap: 12px; }
+html body .stat {
+  padding: 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(var(--p-amber-rgb,255,138,31),.14), rgba(255,255,255,.03));
+  border: 1px solid rgba(var(--p-amber-rgb,255,138,31),.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 4px 0 rgba(0,0,0,.3);
+}
+html body .big { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.02em; }
+html body .result { border-radius: 18px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1); }
+html body .note, html body .author-box { border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); font-family: 'Inter', sans-serif; }
+html body .err { border-radius: 14px; }
+html body .related a, html body .related-articles a, html body .related-searches a {
+  border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: transform .15s, border-color .15s, background .15s;
+}
+html body .related a:hover, html body .related-articles a:hover, html body .related-searches a:hover { transform: translateY(-2px); border-color: var(--m-a); background: rgba(var(--p-amber-rgb,255,138,31),.12); }
+html body .cta { border-radius: 22px; background: linear-gradient(135deg, rgba(var(--p-amber-rgb,255,138,31),.2), rgba(80,140,255,.12)); border: 1px solid rgba(var(--p-amber-rgb,255,138,31),.3); }
+html body table { border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+html body th { background: rgba(var(--p-amber-rgb,255,138,31),.14); }
+
+/* ---------- Light mode ---------- */
+html[data-mode="light"] body { background: radial-gradient(700px 420px at 12% -5%, rgba(255,138,31,.15), transparent 65%), radial-gradient(620px 420px at 92% 8%, rgba(80,140,255,.12), transparent 65%), #f3f5fb; }
+html[data-mode="light"] body .topbar { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.1); box-shadow: 0 10px 28px rgba(30,40,80,.12); }
+html[data-mode="light"] body .doc { background: rgba(255,255,255,.88); border-color: rgba(20,30,60,.1); box-shadow: 0 24px 50px rgba(30,40,80,.12); }
+html[data-mode="light"] body .tool { background: #fff; border-color: rgba(20,30,60,.1); box-shadow: 0 4px 0 rgba(20,30,60,.08), 0 14px 26px rgba(30,40,80,.1); }
+html[data-mode="light"] body input, html[data-mode="light"] body select, html[data-mode="light"] body textarea { background: #fff; color: #1a1d2b; border-color: rgba(20,30,60,.18); box-shadow: none; }
+html[data-mode="light"] body h2, html[data-mode="light"] body h3 { color: #1a1d2b; }
+html[data-mode="light"] body .lead, html[data-mode="light"] body .doc p, html[data-mode="light"] body .doc li { color: #4a5068; }
+html[data-mode="light"] body h1, html[data-mode="light"] body .doc-title { background-image: linear-gradient(100deg, #e86a00, #ff8a1f 60%, #e0432a); }
+html[data-mode="light"] body .back, html[data-mode="light"] body .topbar-links a { background: rgba(20,30,60,.05); border-color: rgba(20,30,60,.12); color: #2a2f45; }
+html[data-mode="light"] body .btn.ghost { color: #1a1d2b; background: #fff; border-color: rgba(20,30,60,.15); }
+
+@media (max-width: 640px) { html body .doc { padding: 26px 18px; border-radius: 22px; } html body .topbar { top: 6px; } }
+@media (prefers-reduced-motion: reduce) { html body .btn, html body .related a { transition: none; } }

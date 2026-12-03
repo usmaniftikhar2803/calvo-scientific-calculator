@@ -192,6 +192,39 @@ html[data-mode="light"] #tab-home .home-guides span { color: #5d6275; }
 @media (max-width: 760px) { #tab-home .home-guides { padding: 14px; border-radius: 22px; grid-template-columns: 1fr; } #tab-home .home-guides a { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #tab-home .home-guides a { transition: none; } }
 
+
+/* ---------- Home: modern navbar, search, big buttons, student toolkit ---------- */
+.topbar { height: 58px; background: rgba(16,16,21,.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.topbar-tab { border-radius: 999px; font-family: 'Inter', sans-serif; font-weight: 600; transition: background .15s, color .15s; }
+.topbar-tab:hover { background: rgba(255,255,255,.08); color: #fff; }
+.topbar-tab.active { background: linear-gradient(145deg, #ffb347, #ff8a1f); color: #1b1206; }
+html[data-mode="light"] .topbar { background: rgba(255,255,255,.82); border-bottom-color: rgba(20,30,60,.1); }
+
+.m-search-box { height: 58px; border-radius: 999px; padding: 0 22px; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 34px rgba(0,0,0,.35); }
+.m-search-box:focus-within { box-shadow: 0 0 0 4px rgba(var(--p-amber-rgb),.18), 0 16px 40px rgba(var(--p-amber-rgb),.18); }
+
+#tab-home .home-big {
+  border-radius: 26px; background: linear-gradient(155deg, rgba(var(--p-amber-rgb),.18), rgba(255,255,255,.03) 55%, rgba(0,0,0,.22));
+  border: 1px solid rgba(var(--p-amber-rgb),.3);
+}
+#tab-home .home-big.bt-conv { background: linear-gradient(155deg, rgba(66,165,255,.2), rgba(255,255,255,.03) 55%, rgba(0,0,0,.22)); border-color: rgba(66,165,255,.32); }
+#tab-home .home-big b { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+
+#tab-home .m-kit { padding: 24px; border-radius: 30px; background: radial-gradient(480px 260px at 0% 0%, rgba(255,138,31,.14), transparent 65%), radial-gradient(480px 260px at 100% 100%, rgba(52,211,153,.12), transparent 65%), linear-gradient(160deg, #1a191f, #101014); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 26px 50px rgba(0,0,0,.4); }
+#tab-home .m-kit-head h3 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; }
+#tab-home .m-kit-all { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s; }
+#tab-home .m-kit-all:hover { background: rgba(var(--p-amber-rgb),.18); border-color: rgb(var(--p-amber-rgb)); }
+#tab-home .m-tool { border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 4px 0 rgba(0,0,0,.4), 0 14px 22px rgba(0,0,0,.3); transition: transform .15s, box-shadow .15s, border-color .15s; }
+#tab-home .m-tool:hover { transform: translateY(-3px); border-color: rgba(var(--p-amber-rgb),.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 7px 0 rgba(168,84,0,.5), 0 20px 30px rgba(var(--p-amber-rgb),.18); }
+#tab-home .m-tool:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.4); }
+#tab-home .m-tool-ic { border-radius: 14px; background: linear-gradient(145deg, #ffc27a, #ff8a1f); color: #1b1206; box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 #a84e00, 0 10px 14px rgba(255,138,31,.3); }
+#tab-home .m-tool:nth-child(3n+2) .m-tool-ic { background: linear-gradient(145deg, #96cdff, #42a5ff); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 #165ca8, 0 10px 14px rgba(66,165,255,.3); }
+#tab-home .m-tool:nth-child(3n+3) .m-tool-ic { background: linear-gradient(145deg, #d6afff, #b06eff); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 #6030a8, 0 10px 14px rgba(176,110,255,.3); }
+#tab-home .m-tool b { font-weight: 700; }
+#tab-home .home-more a { border-bottom: 0; font-weight: 600; }
+@media (max-width: 760px) { #tab-home .m-kit { padding: 14px; border-radius: 22px; } }
+@media (prefers-reduced-motion: reduce) { #tab-home .m-tool, .topbar-tab { transition: none; } }
+
 /* ---------- Small screens, reduced motion ---------- */
 @media (max-width: 760px) {
   #tab-home #homeTools { padding: 14px; border-radius: 22px; gap: 18px; }
