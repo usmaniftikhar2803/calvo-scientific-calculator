@@ -8,7 +8,7 @@
    ============================================ */
 
 (function () {
-  const GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  const GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
   const GEMINI_ENDPOINT_FOR = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const STORAGE_KEY = 'calvo_gemini_api_key';
   const SAVED_KEY = 'calvo_ai_saved';
@@ -538,7 +538,7 @@
   const BUSY_MSG = 'Google AI servers are busy right now. Please wait a few seconds and press Solve again.';
   async function callGemini(apiKey, body) {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    let response = null, data = null, lastErrText = '';
+    let response = null, data = null, lastErrText = '', sawBusy = false;
     for (let i = 0; i < GEMINI_MODELS.length; i++) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -556,6 +556,7 @@
         if (response.ok) return { response, data, lastErrText: '' };
         lastErrText = (data && data.error && data.error.message) || '';
         const st = response.status;
+        if (st === 503 || st === 500 || st === 504 || st === 429) sawBusy = true;
         if ((st === 503 || st === 500 || st === 504) && attempt === 0) { await wait(1200); continue; }
         break;
       }
@@ -565,7 +566,7 @@
       if (!tryNext) break;
     }
     const st = response ? response.status : 0;
-    if (st === 503 || st === 500 || st === 504 || st === 429 || /high demand|overloaded|try again later/i.test(lastErrText)) {
+    if (sawBusy || /high demand|overloaded|try again later/i.test(lastErrText)) {
       lastErrText = BUSY_MSG;
     }
     return { response, data, lastErrText };
