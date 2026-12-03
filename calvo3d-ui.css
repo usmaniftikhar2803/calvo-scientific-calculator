@@ -194,7 +194,7 @@ html[data-mode="light"] #tab-home .home-guides span { color: #5d6275; }
 
 
 /* ---------- Home: modern navbar, search, big buttons, student toolkit ---------- */
-.topbar { height: 58px; background: rgba(16,16,21,.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.topbar { height: 52px; background: rgba(16,16,21,.72); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .topbar-tab { border-radius: 999px; font-family: 'Inter', sans-serif; font-weight: 600; transition: background .15s, color .15s; }
 .topbar-tab:hover { background: rgba(255,255,255,.08); color: #fff; }
 .topbar-tab.active { background: linear-gradient(145deg, #ffb347, #ff8a1f); color: #1b1206; }
@@ -269,3 +269,19 @@ html[data-mode="light"] .m-bnav { background: rgba(255,255,255,.9); border-color
   html body.m-has-bnav { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 html[data-mode="light"] body .m-bnav { background: rgba(255,255,255,.97); box-shadow: 0 -8px 24px rgba(30,40,80,.14); }
+
+/* ---------- Mobile: panels end ABOVE the bottom bar (root cause of content hiding under it) ----------
+   The app is a fixed-height shell (html/body overflow:hidden, each .tab-panel = 100dvh - 52px) that scrolls
+   inside the panels, so body padding never helped: the bottom of every panel sat behind the bar. */
+@media (max-width: 760px) {
+  html body.m-has-bnav { padding-bottom: 0; }
+  html body.m-has-bnav .tab-panel {
+    height: calc(100vh - 52px - 76px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 52px - 76px - env(safe-area-inset-bottom, 0px));
+  }
+  html body.m-has-bnav .theme-fab { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  html body.m-has-bnav .theme-panel { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+  html body.m-has-bnav .app-toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  html body.m-has-bnav .formulas-wrap { padding-bottom: 10px; }
+  html body.m-has-bnav .formulas-card { padding-bottom: 28px; }
+}
