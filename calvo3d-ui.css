@@ -21,17 +21,15 @@
 @keyframes c3dSpin { from { transform: rotateY(-360deg) rotateX(-8deg); } }
 
 .topbar-name {
-  position: relative; display: inline-block; padding: 2px 1px;
-  font-family: 'Orbitron', 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: .09em;
-  background: linear-gradient(180deg, #fffaf0 0%, #ffe2ad 38%, #ffa83a 50%, #ff7a00 72%, #ffb04d 100%);
+  display: inline-block; padding: 0 1px 2px;
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.1;
+  background: linear-gradient(100deg, #ffe7bd 0%, #ffb347 38%, #ff7a1a 70%, #ff5a3c 100%) 0 0 / 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 #b45a00) drop-shadow(0 2px 0 #9a4a00) drop-shadow(0 3px 0 #843e00) drop-shadow(0 4px 0 #6e3400) drop-shadow(0 9px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,138,31,.35));
-  transform: rotateX(calc(var(--bx, -8deg) * .5)) rotateY(calc(var(--by, 14deg) * .5));
-  transition: transform .25s ease, filter .25s ease;
+  transition: background-position .6s ease;
 }
-.topbar-brand:hover .topbar-name { filter: drop-shadow(0 1px 0 #b45a00) drop-shadow(0 2px 0 #9a4a00) drop-shadow(0 3px 0 #843e00) drop-shadow(0 4px 0 #6e3400) drop-shadow(0 10px 9px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(255,150,40,.6)); }
-html[data-mode="light"] .topbar-name { background-image: linear-gradient(180deg, #ffd08a 0%, #ff9a2e 50%, #e86a00 100%); filter: drop-shadow(0 1px 0 #a04c00) drop-shadow(0 2px 0 #8a4000) drop-shadow(0 3px 0 #743500) drop-shadow(0 7px 6px rgba(60,30,0,.35)); }
-@media (max-width: 760px) { .topbar-name { font-size: 1.12rem; } }
+.topbar-brand:hover .topbar-name { background-position: 100% 0; }
+html[data-mode="light"] .topbar-name { background-image: linear-gradient(100deg, #ff9a2e 0%, #f26a00 60%, #e0432a 100%); }
+@media (max-width: 760px) { .topbar-name { font-size: 1.3rem; } }
 
 /* ---------- All tools: backdrop ---------- */
 #tab-home .home-all-title { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; border-bottom: 0; color: #f4efe4; }
@@ -201,5 +199,5 @@ html[data-mode="light"] #tab-home .home-guides span { color: #5d6275; }
 }
 @media (prefers-reduced-motion: reduce) {
   .topbar-mark { animation: none; }
-  .topbar-mark, .topbar-name, #tab-home #homeTools .home-group, #tab-home #homeTools .home-group .tool-row { transition: none; }
+  .topbar-mark, #tab-home #homeTools .home-group, #tab-home #homeTools .home-group .tool-row { transition: none; }
 }
