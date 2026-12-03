@@ -1,4 +1,4 @@
-(function(){try{if(!document.querySelector('link[href*="calvo-modern.css"]'))document.write('<link rel="stylesheet" href="/calvo-modern.css?v=1">');}catch(e){}})();
+(function(){try{if(!document.querySelector('link[href*="calvo-modern.css"]'))document.write('<link rel="stylesheet" href="/calvo-modern.css?v=2">');}catch(e){}})();
 /* Applies the saved light/dark choice AND colour theme (both set from the main
    app menu) to tool, formula and blog pages. Runs before the page paints, so
    there is no flash. Dark + default theme = does nothing. */
@@ -79,4 +79,29 @@
   }
   apply(); iv = setInterval(function () { apply(); if (++n > 40) stop(); }, 50);
   evs.forEach(function (ev) { window.addEventListener(ev, stop, true); });
+})();
+
+/* Calvo: mobile bottom bar on every inner page (the home page has its own). */
+(function () {
+  function build() {
+    if (document.querySelector('.m-bnav, .cm-bnav') || !document.body) return;
+    var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+    var items = [
+      ['/index.html', 'Home', ic('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'), ['/', '/index.html']],
+      ['/scientific-calculator.html', 'Calculator', ic('<rect x="4" y="2.5" width="16" height="19" rx="3"/><rect x="7.5" y="6" width="9" height="3.5" rx="1"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01"/>'), ['/scientific-calculator.html']],
+      ['/formula-library.html', 'Formulas', ic('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'), ['/formula-library.html']],
+      ['/ai-math-solver.html', 'AI Solver', ic('<path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3z"/><path d="M19 3v4M17 5h4"/>'), ['/ai-math-solver.html']],
+      ['/all-tools.html', 'Tools', ic('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'), ['/all-tools.html']]
+    ];
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    var nav = document.createElement('nav');
+    nav.className = 'cm-bnav'; nav.setAttribute('aria-label', 'Main');
+    nav.innerHTML = items.map(function (it) {
+      var on = it[3].indexOf(path) > -1;
+      return '<a href="' + it[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + it[2] + '<span>' + it[1] + '</span></a>';
+    }).join('');
+    document.body.appendChild(nav);
+    document.body.classList.add('cm-has-bnav');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
