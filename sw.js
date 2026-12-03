@@ -12,7 +12,7 @@
 /* Bump this version string every time you deploy
    a new version of the app so old caches get
    cleared and users pick up the update. */
-const CACHE_VERSION = 'calvo-cache-v134';
+const CACHE_VERSION = 'calvo-cache-v135';
 
 const CORE_ASSETS = [
   './',
@@ -41,6 +41,8 @@ const CORE_ASSETS = [
   './home-extras.js',
   './future.css',
   './modern.css',
+  './calvo3d-ui.css',
+  './calvo3d-ui.js',
   './modern.js',
   './future.js',
   './tool3d.css',

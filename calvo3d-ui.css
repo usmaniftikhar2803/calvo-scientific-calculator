@@ -1,0 +1,135 @@
+/* ==========================================================
+   CALVO — 3D brand + All-tools styling. Loads after modern.css.
+   ========================================================== */
+
+/* ---------- Navbar: 3D Calvo logo ---------- */
+.topbar-brand { perspective: 520px; gap: 11px; }
+.topbar-mark {
+  width: 34px; height: 34px; border-radius: 10px; font-size: .86rem; color: #fff;
+  background: linear-gradient(145deg, #ffb347 0%, #ff8a1f 48%, #e66a00 100%);
+  text-shadow: 0 1px 0 rgba(120,50,0,.6);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--bx, -8deg)) rotateY(var(--by, 14deg));
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(150,60,0,.35),
+    1px 1px 0 #c25a00, 2px 2px 0 #b85300, 3px 3px 0 #ab4b00, 4px 4px 0 #9b4300, 5px 5px 0 #8a3b00,
+    6px 12px 14px rgba(0,0,0,.55), 0 0 18px rgba(255,138,31,.35);
+  transition: transform .25s ease;
+  animation: c3dSpin 1.2s cubic-bezier(.2,.8,.2,1) 1;
+}
+.topbar-name {
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; color: #fff4e3;
+  display: inline-block; transform-style: preserve-3d;
+  transform: rotateX(var(--bx, -6deg)) rotateY(var(--by, 8deg));
+  transition: transform .25s ease;
+  text-shadow:
+    1px 1px 0 #ffb347, 2px 2px 0 #ff9d2e, 3px 3px 0 #ff8a1f, 4px 4px 0 #e67600,
+    5px 5px 0 #c96500, 6px 6px 0 #a85400, 7px 12px 14px rgba(0,0,0,.55);
+}
+.topbar-brand:hover .topbar-mark, .topbar-brand:focus-visible .topbar-mark { transition-duration: .08s; }
+@keyframes c3dSpin { from { transform: rotateY(-360deg) rotateX(-8deg); } }
+html[data-mode="light"] .topbar-name { color: #fff; text-shadow: 1px 1px 0 #ffb347, 2px 2px 0 #ff9d2e, 3px 3px 0 #ff8a1f, 4px 4px 0 #e67600, 5px 5px 0 #c96500, 6px 10px 10px rgba(60,30,0,.35); }
+@media (max-width: 760px) { .topbar-name { font-size: 1.3rem; } }
+
+/* ---------- All tools: backdrop ---------- */
+#tab-home .home-all-title { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; border-bottom: 0; color: #f4efe4; }
+#tab-home #homeTools {
+  --g: 255,138,31; --gd: 168,84,0; --gl: 255,190,110;
+  padding: 24px; margin-top: 18px; border-radius: 30px; perspective: 1400px;
+  gap: 24px;
+  background:
+    radial-gradient(520px 280px at 0% 0%, rgba(255,138,31,.17), transparent 65%),
+    radial-gradient(520px 300px at 100% 100%, rgba(70,130,255,.16), transparent 65%),
+    radial-gradient(420px 240px at 55% 0%, rgba(180,90,255,.10), transparent 65%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(160deg, #1a191f, #0f0f13);
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -40px 80px rgba(0,0,0,.35), 0 30px 60px rgba(0,0,0,.45);
+}
+
+/* ---------- Group panels ---------- */
+#tab-home #homeTools .home-group:nth-child(2) { --g: 66,165,255; --gd: 22,92,168; --gl: 150,205,255; }
+#tab-home #homeTools .home-group:nth-child(3) { --g: 176,110,255; --gd: 96,48,168; --gl: 214,175,255; }
+#tab-home #homeTools .home-group {
+  position: relative; padding: 18px 14px 14px; border-radius: 24px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg));
+  transition: transform .2s ease, box-shadow .2s ease;
+  background: linear-gradient(165deg, rgba(var(--g),.17), rgba(255,255,255,.03) 42%, rgba(0,0,0,.22));
+  border: 1px solid rgba(var(--g),.3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 7px 0 rgba(var(--gd),.45), 0 24px 36px rgba(0,0,0,.5);
+}
+#tab-home #homeTools .home-group:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 9px 0 rgba(var(--gd),.5), 0 30px 44px rgba(var(--g),.16), 0 24px 36px rgba(0,0,0,.5); }
+#tab-home #homeTools .home-group h3 {
+  display: flex; align-items: center; gap: 10px; margin: 0 4px 8px; padding: 0;
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-size: 1.05rem; font-weight: 800;
+  color: rgb(var(--gl)); transform: translateZ(22px);
+}
+#tab-home #homeTools .home-group h3::before {
+  content: ''; width: 13px; height: 13px; border-radius: 50%; flex: 0 0 auto;
+  background: radial-gradient(circle at 32% 30%, #fff 0, rgb(var(--gl)) 28%, rgb(var(--g)) 62%, rgb(var(--gd)) 100%);
+  box-shadow: 0 3px 6px rgba(0,0,0,.5), 0 0 12px rgba(var(--g),.6);
+}
+
+/* ---------- Tool rows: raised keys ---------- */
+#tab-home #homeTools .home-group .tool-row {
+  margin-top: 9px; padding: 10px 12px; border-radius: 16px; min-height: 58px;
+  transform: translateZ(16px);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(0,0,0,.45), 0 10px 16px rgba(0,0,0,.28);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+#tab-home #homeTools .home-group .tool-row:hover,
+#tab-home #homeTools .home-group .tool-row:focus-visible {
+  transform: translateZ(34px) translateY(-2px);
+  background: linear-gradient(180deg, rgba(var(--g),.2), rgba(var(--g),.06));
+  border-color: rgba(var(--g),.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 0 rgba(var(--gd),.55), 0 16px 24px rgba(var(--g),.2);
+  outline: none;
+}
+#tab-home #homeTools .home-group .tool-row:focus-visible { outline: 2px solid rgb(var(--gl)); outline-offset: 2px; }
+#tab-home #homeTools .home-group .tool-row:active {
+  transform: translateZ(10px) translateY(2px); transition-duration: .05s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(0,0,0,.45);
+}
+#tab-home #homeTools .tool-gl {
+  min-width: 42px; height: 42px; padding: 0 6px; border-radius: 13px; flex: 0 0 auto;
+  display: grid; place-items: center; font: 800 .74rem 'Inter', sans-serif; letter-spacing: -.01em;
+  color: #1b1206; text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(145deg, rgb(var(--gl)), rgb(var(--g)));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.18), 0 4px 0 rgb(var(--gd)), 0 10px 14px rgba(var(--g),.32);
+  transform: translateZ(10px);
+}
+#tab-home #homeTools .tool-gl.sym { font-size: 1.15rem; }
+#tab-home #homeTools .tool-row:hover .tool-gl { transform: translateZ(10px) translateY(-1px) rotate(-4deg); }
+#tab-home #homeTools .tool-tx b { font-weight: 700; font-size: .95rem; color: #f4efe4; }
+#tab-home #homeTools .tool-tx small { color: #a39d8c; }
+
+/* ---------- Light mode ---------- */
+html[data-mode="light"] #tab-home #homeTools {
+  background:
+    radial-gradient(520px 280px at 0% 0%, rgba(255,138,31,.16), transparent 65%),
+    radial-gradient(520px 300px at 100% 100%, rgba(70,130,255,.14), transparent 65%),
+    linear-gradient(rgba(20,30,60,.05) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgba(20,30,60,.05) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(160deg, #fff, #eef1f8);
+  border-color: rgba(20,30,60,.1); box-shadow: 0 24px 48px rgba(30,40,80,.14);
+}
+html[data-mode="light"] #tab-home #homeTools .home-group { background: linear-gradient(165deg, rgba(var(--g),.14), rgba(255,255,255,.7)); box-shadow: inset 0 1px 0 #fff, 0 7px 0 rgba(var(--gd),.3), 0 20px 30px rgba(30,40,80,.14); }
+html[data-mode="light"] #tab-home #homeTools .home-group h3 { color: rgb(var(--gd)); }
+html[data-mode="light"] #tab-home #homeTools .home-group .tool-row { background: #fff; border-color: rgba(20,30,60,.1); box-shadow: 0 3px 0 rgba(20,30,60,.12), 0 8px 14px rgba(30,40,80,.1); }
+html[data-mode="light"] #tab-home .home-all-title, html[data-mode="light"] #tab-home #homeTools .tool-tx b { color: #1a1d2b; }
+html[data-mode="light"] #tab-home #homeTools .tool-tx small { color: #5d6275; }
+
+/* ---------- Small screens, reduced motion ---------- */
+@media (max-width: 760px) {
+  #tab-home #homeTools { padding: 14px; border-radius: 22px; gap: 18px; }
+  #tab-home #homeTools .home-group { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar-mark { animation: none; }
+  .topbar-mark, .topbar-name, #tab-home #homeTools .home-group, #tab-home #homeTools .home-group .tool-row { transition: none; }
+}
