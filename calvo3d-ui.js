@@ -15,13 +15,17 @@
   }
   var host = document.getElementById('homeTools');
   if (host) {
-    host.addEventListener('pointermove', function (e) {
-      var g = e.target.closest && e.target.closest('.home-group');
-      if (g) tilt(g, '--gx', '--gy', 5, e);
-    });
-    host.addEventListener('pointerout', function (e) {
-      var g = e.target.closest && e.target.closest('.home-group');
-      if (g && !g.contains(e.relatedTarget)) reset(g, '--gx', '--gy', '0deg', '0deg');
-    });
   }
+  [host, document.getElementById('exploreTools')].forEach(function (h) {
+    if (!h) return;
+    var sel = h.id === 'homeTools' ? '.home-group' : 'a';
+    h.addEventListener('pointermove', function (e) {
+      var g = e.target.closest && e.target.closest(sel);
+      if (g && h.contains(g)) tilt(g, '--gx', '--gy', h.id === 'homeTools' ? 5 : 8, e);
+    });
+    h.addEventListener('pointerout', function (e) {
+      var g = e.target.closest && e.target.closest(sel);
+      if (g && h.contains(g) && !g.contains(e.relatedTarget)) reset(g, '--gx', '--gy', '0deg', '0deg');
+    });
+  });
 })();
