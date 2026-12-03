@@ -532,6 +532,45 @@
 
   renderSavedList();
 
+
+  /* ---- Shared Gemini caller: retries when Google is overloaded (503/500/504),
+     and falls back to the next model on overload, quota (429) or removed model. ---- */
+  const BUSY_MSG = 'Google AI servers are busy right now. Please wait a few seconds and press Solve again.';
+  async function callGemini(apiKey, body) {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let response = null, data = null, lastErrText = '';
+    for (let i = 0; i < GEMINI_MODELS.length; i++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          response = await fetch(GEMINI_ENDPOINT_FOR(GEMINI_MODELS[i]), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify(body),
+          });
+        } catch (e) {
+          response = null; data = null;
+          if (attempt === 0) { await wait(800); continue; }
+          break;
+        }
+        data = await response.json().catch(() => null);
+        if (response.ok) return { response, data, lastErrText: '' };
+        lastErrText = (data && data.error && data.error.message) || '';
+        const st = response.status;
+        if ((st === 503 || st === 500 || st === 504) && attempt === 0) { await wait(1200); continue; }
+        break;
+      }
+      const st = response ? response.status : 0;
+      const modelGone = st === 404 && /no longer available|not found/i.test(lastErrText);
+      const tryNext = st === 0 || st === 429 || st === 500 || st === 503 || st === 504 || modelGone;
+      if (!tryNext) break;
+    }
+    const st = response ? response.status : 0;
+    if (st === 503 || st === 500 || st === 504 || st === 429 || /high demand|overloaded|try again later/i.test(lastErrText)) {
+      lastErrText = BUSY_MSG;
+    }
+    return { response, data, lastErrText };
+  }
+
   /* ============================================
      FORMULA LIBRARY: "Explain this formula"
      Exposed globally so the Formula Library code
@@ -554,20 +593,7 @@
       `Write math using plain symbols (x^2, sqrt(x), 3/4, ×, ÷, π). Reply in ${langName}.`;
 
     try {
-      let response = null, data = null, lastErrText = '';
-      for (let i = 0; i < GEMINI_MODELS.length; i++) {
-        response = await fetch(GEMINI_ENDPOINT_FOR(GEMINI_MODELS[i]), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }] }),
-        });
-        data = await response.json().catch(() => null);
-        if (response.ok) break;
-        const serverMsg = (data && data.error && data.error.message) || '';
-        lastErrText = serverMsg;
-        const isModelGone = response.status === 404 && /no longer available|not found/i.test(serverMsg);
-        if (!isModelGone) break;
-      }
+      const { response, data, lastErrText } = await callGemini(apiKey, { contents: [{ role: 'user', parts: [{ text: promptText }] }] });
       if (!response || !response.ok) {
         const status = response ? response.status : 0;
         if (status === 400 || status === 401 || status === 403) {
@@ -669,35 +695,10 @@
     renderResult(`<div class="ai-result-card"><span class="ai-loading">${escapeHtml(tr('ai_solving'))}</span></div>`);
 
     try {
-      let response = null;
-      let data = null;
-      let lastErrText = '';
+      const { response, data, lastErrText } = await callGemini(apiKey, { contents: [{ role: 'user', parts }] });
 
-      for (let i = 0; i < GEMINI_MODELS.length; i++) {
-        response = await fetch(GEMINI_ENDPOINT_FOR(GEMINI_MODELS[i]), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey,
-          },
-          body: JSON.stringify({ contents: [{ role: 'user', parts }] }),
-        });
-
-        data = await response.json().catch(() => null);
-
-        if (response.ok) break;
-
-        const serverMsg = (data && data.error && data.error.message) || '';
-        lastErrText = serverMsg;
-        const isModelGone = response.status === 404 && /no longer available|not found/i.test(serverMsg);
-
-        // Only move to the next model if this one is gone; any other
-        // error (bad key, quota, etc.) applies to every model equally.
-        if (!isModelGone || i === GEMINI_MODELS.length - 1) break;
-      }
-
-      if (!response.ok) {
-        const status = response.status;
+      if (!response || !response.ok) {
+        const status = response ? response.status : 0;
         if (status === 400 || status === 401 || status === 403) {
           renderResult(`<div class="ai-result-card"><span class="ai-error">${escapeHtml(tr('ai_error_invalid_key'))}</span></div>`);
           aiKeyStatus.textContent = tr('ai_error_invalid_key');
@@ -789,20 +790,7 @@
     aiSimpleExplainBox.innerHTML = `<span class="ai-loading">${escapeHtml(tr('ai_explain_simple_loading'))}</span>`;
 
     try {
-      let response = null, data = null, lastErrText = '';
-      for (let i = 0; i < GEMINI_MODELS.length; i++) {
-        response = await fetch(GEMINI_ENDPOINT_FOR(GEMINI_MODELS[i]), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }] }),
-        });
-        data = await response.json().catch(() => null);
-        if (response.ok) break;
-        const serverMsg = (data && data.error && data.error.message) || '';
-        lastErrText = serverMsg;
-        const isModelGone = response.status === 404 && /no longer available|not found/i.test(serverMsg);
-        if (!isModelGone || i === GEMINI_MODELS.length - 1) break;
-      }
+      const { response, data, lastErrText } = await callGemini(apiKey, { contents: [{ role: 'user', parts: [{ text: promptText }] }] });
 
       if (!response || !response.ok) {
         const status = response ? response.status : 0;
