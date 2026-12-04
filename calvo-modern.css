@@ -99,7 +99,13 @@ html body .related a, html body .related-articles a, html body .related-searches
   border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: transform .15s, border-color .15s, background .15s;
 }
 html body .related a:hover, html body .related-articles a:hover, html body .related-searches a:hover { transform: translateY(-2px); border-color: var(--m-a); background: rgba(var(--p-amber-rgb,255,138,31),.12); }
-html body .cta { border-radius: 22px; background: linear-gradient(135deg, rgba(var(--p-amber-rgb,255,138,31),.2), rgba(80,140,255,.12)); border: 1px solid rgba(var(--p-amber-rgb,255,138,31),.3); }
+html body .cta { color: #1b1206; font-weight: 700; padding: 11px 20px; border-radius: 14px; text-decoration: none; background: linear-gradient(145deg, #ffc27a, #ff8a1f 60%, #f0700a); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 #a84e00, 0 10px 18px rgba(255,138,31,.28); transition: transform .12s, box-shadow .12s; }
+html body .cta:hover { color: #1b1206; transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 6px 0 #a84e00, 0 14px 22px rgba(255,138,31,.34); }
+html body .doc a.cta, html body .doc a.cta:hover { color: #1b1206; text-decoration: none; }
+html body .doc-footer { margin-top: 28px; padding: 20px 16px 6px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-family: 'Inter', sans-serif; font-size: .8rem; line-height: 2.1; color: #8d8777; }
+html body .doc-footer a { font-weight: 600; text-decoration: none; border-bottom: 0; padding: 2px 3px; border-radius: 6px; }
+html body .doc-footer a:hover { background: rgba(var(--p-amber-rgb,255,138,31),.2); color: #fff; }
+html[data-mode="light"] body .doc-footer { border-top-color: rgba(20,30,60,.1); color: #6b7088; }
 html body table { border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
 html body th { background: rgba(var(--p-amber-rgb,255,138,31),.14); }
 

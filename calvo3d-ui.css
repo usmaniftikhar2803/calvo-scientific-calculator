@@ -285,3 +285,6 @@ html[data-mode="light"] body .m-bnav { background: rgba(255,255,255,.97); box-sh
   html body.m-has-bnav .formulas-wrap { padding-bottom: 10px; }
   html body.m-has-bnav .formulas-card { padding-bottom: 28px; }
 }
+
+/* remove the old spinning ring on the logo (looked like a stray white arc next to the 3D block) */
+.topbar-mark::before { display: none !important; }
