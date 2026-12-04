@@ -174,3 +174,12 @@ html[data-mode="light"] body .btn.ghost { color: #1a1d2b; background: #fff; bord
   html body.cm-has-bnav { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 html[data-mode="light"] body .cm-bnav { background: rgba(255,255,255,.97); box-shadow: 0 -8px 24px rgba(30,40,80,.14); }
+
+/* ---------- Mobile bottom bar: compact size ---------- */
+@media (max-width: 760px) {
+  html body .cm-bnav { padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 2px; border-radius: 18px 18px 0 0; }
+  html body .cm-bnav a { padding: 6px 2px 5px; gap: 2px; border-radius: 14px; font-size: .6rem; }
+  html body .cm-bnav svg { width: 19px; height: 19px; }
+  html body .cm-bnav a.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #a84e00, 0 6px 10px rgba(255,138,31,.3); }
+  html body.cm-has-bnav { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}

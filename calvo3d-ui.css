@@ -288,3 +288,18 @@ html[data-mode="light"] body .m-bnav { background: rgba(255,255,255,.97); box-sh
 
 /* remove the old spinning ring on the logo (looked like a stray white arc next to the 3D block) */
 .topbar-mark::before { display: none !important; }
+
+/* ---------- Mobile bottom bar: compact size ---------- */
+@media (max-width: 760px) {
+  html body .m-bnav { padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 2px; border-radius: 18px 18px 0 0; }
+  html body .m-bn { padding: 6px 2px 5px; gap: 2px; border-radius: 14px; font-size: .6rem; }
+  html body .m-bn svg { width: 19px; height: 19px; }
+  html body .m-bn.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #a84e00, 0 6px 10px rgba(255,138,31,.3); }
+  html body.m-has-bnav .tab-panel {
+    height: calc(100vh - 52px - 54px - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 52px - 54px - env(safe-area-inset-bottom, 0px));
+  }
+  html body.m-has-bnav .theme-fab { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  html body.m-has-bnav .theme-panel { bottom: calc(122px + env(safe-area-inset-bottom, 0px)); }
+  html body.m-has-bnav .app-toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
