@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://calvoscientificcalculator.online/og-banner.png">
 <meta property="og:site_name" content="Calvo">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "LCM & HCF Calculator", "url": "https://calvoscientificcalculator.online/lcm-hcf-calculator.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the LCM and HCF (GCD) of two or more numbers with prime factorization and Euclid's algorithm steps. Free online calculator."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find the HCF of two numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Use Euclid's algorithm: divide the larger by the smaller, then repeat with the remainder until it is 0. The last non-zero remainder is the HCF."}}, {"@type": "Question", "name": "How do I find the LCM?", "acceptedAnswer": {"@type": "Answer", "text": "For two numbers, LCM = (a \u00d7 b) \u00f7 HCF. For more numbers, find the LCM of two, then with the next, and so on."}}, {"@type": "Question", "name": "Is HCF the same as GCD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. HCF, GCD (greatest common divisor) and GCF (greatest common factor) mean the same thing."}}, {"@type": "Question", "name": "Can I use decimals or negatives?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use positive whole numbers only."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find the HCF of two numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Use Euclid's algorithm: divide the larger by the smaller, then repeat with the remainder until it is 0. The last non-zero remainder is the HCF."}}, {"@type": "Question", "name": "How do I find the LCM?", "acceptedAnswer": {"@type": "Answer", "text": "For two numbers, LCM = (a × b) ÷ HCF. For more numbers, find the LCM of two, then with the next, and so on."}}, {"@type": "Question", "name": "Is HCF the same as GCD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. HCF, GCD (greatest common divisor) and GCF (greatest common factor) mean the same thing."}}, {"@type": "Question", "name": "Can I use decimals or negatives?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use positive whole numbers only."}}, {"@type": "Question", "name": "How do I find the HCF and LCM of three numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Work in pairs: HCF(a, b, c) = HCF(HCF(a, b), c) and LCM(a, b, c) = LCM(LCM(a, b), c). For 12, 18 and 24 the HCF is 6 and the LCM is 72. The rule HCF × LCM = product does not work for three numbers."}}, {"@type": "Question", "name": "What is the HCF of two prime numbers?", "acceptedAnswer": {"@type": "Answer", "text": "It is always 1, because two different primes share no factor except 1. Their LCM is their product, for example 7 and 13 give LCM 91."}}, {"@type": "Question", "name": "Can the LCM be smaller than one of the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. The LCM is a multiple of every number, so it is at least as large as the biggest one. In the same way the HCF is never larger than the smallest number."}}, {"@type": "Question", "name": "How do I find the HCF and LCM of fractions?", "acceptedAnswer": {"@type": "Answer", "text": "Put each fraction in lowest terms. The HCF is the HCF of the numerators divided by the LCM of the denominators, and the LCM is the LCM of the numerators divided by the HCF of the denominators."}}, {"@type": "Question", "name": "Does the calculator show steps for more than two numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The HCF and LCM are calculated for all the numbers you enter. Prime factors are shown for each number, and the Euclidean algorithm steps are shown for the first two numbers."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calvoscientificcalculator.online/"}, {"@type": "ListItem", "position": 2, "name": "LCM & HCF Calculator", "item": "https://calvoscientificcalculator.online/lcm-hcf-calculator.html"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6621625782538547" crossorigin="anonymous"></script>
 <!-- Google Funding Choices (GDPR/CCPA consent messaging) -->
@@ -35,11 +35,20 @@
 <main class="doc">
 <h1>LCM &amp; HCF <span>Calculator</span> (with Steps)</h1>
 <p class="lead">Enter two or more positive whole numbers separated by commas or spaces to get the HCF (GCD), LCM, prime factors and the Euclidean algorithm steps.</p>
+<p style="font-size:13px;opacity:.8">By <a href="/author.html">Hafiz Muhammad Usman</a> &middot; Last updated 14 December 2026 &middot; Free, no sign-up, calculated in your browser</p>
 <div class="tool">
 <div class="row"><input type="text" id="nums" style="width:100%" placeholder="e.g. 12, 18, 24"></div>
 <div class="row"><button class="btn" id="go">Calculate</button></div>
 <div class="result empty" id="out">Result will appear here.</div>
 </div>
+<h2>How to use this calculator</h2>
+<ol>
+<li>Type two or more positive whole numbers in the box, separated by commas, spaces or semicolons, for example <b>12, 18, 24</b>.</li>
+<li>Press <b>Calculate</b>. The HCF (GCD) and LCM of all your numbers appear at the top.</li>
+<li>Below them you get the prime factorisation of each number and the Euclidean algorithm steps, so you can copy the working into your notebook.</li>
+</ol>
+<p>For 12, 18 and 24 the answer is <b>HCF = 6</b> and <b>LCM = 72</b>. Because 12 = 2&sup2; &times; 3, 18 = 2 &times; 3&sup2; and 24 = 2&sup3; &times; 3, the HCF uses the smallest power of each shared prime (2 &times; 3) and the LCM uses the largest power of every prime (2&sup3; &times; 3&sup2;).</p>
+<p><b>What the tool does and does not show:</b> the HCF and LCM are worked out for all the numbers you enter, one pair at a time. The prime factorisation is shown for every number up to 1,000,000,000,000 (10&sup1;&sup2;), and numbers up to 15 digits are accepted. The Euclidean algorithm steps are shown for the <i>first two</i> numbers you type, as a model of the method.</p>
 <h2>What are HCF and LCM?</h2>
 <p><b>HCF</b> (Highest Common Factor, also called GCD) is the largest number that divides all the given numbers exactly. <b>LCM</b> (Least Common Multiple) is the smallest number that all of them divide into exactly.</p>
 <h2>Methods</h2>
@@ -66,15 +75,67 @@
 <details><summary>1. Find the HCF and LCM of 36 and 48.</summary><p>36 = 2&sup2; &times; 3&sup2; and 48 = 2&#8308; &times; 3. HCF = 2&sup2; &times; 3 = <b>12</b>, LCM = 2&#8308; &times; 3&sup2; = <b>144</b>. Check: 12 &times; 144 = 1,728 = 36 &times; 48.</p></details>
 <details><summary>2. Three traffic lights change every 40, 60 and 90 seconds. When do they change together again?</summary><p>LCM(40, 60, 90) = 360 seconds, so after <b>6 minutes</b>.</p></details>
 <details><summary>3. Find the greatest number that divides 59 and 83 leaving remainder 3 each time.</summary><p>Subtract the remainder first: 56 and 80. HCF(56, 80) = <b>8</b>, and 8 is larger than the remainder 3, so it is valid.</p></details>
+<h2>Three methods side by side: 24 and 36</h2>
+<p>The same two numbers solved three ways, so you can see which method your teacher or paper expects.</p>
+<ul>
+<li><b>Listing:</b> multiples of 24 are 24, 48, 72&hellip; and multiples of 36 are 36, 72&hellip; The first match is the LCM, <b>72</b>. Factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24 and factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. The biggest common one is the HCF, <b>12</b>.</li>
+<li><b>Prime factorisation:</b> 24 = 2&sup3; &times; 3 and 36 = 2&sup2; &times; 3&sup2;. HCF = 2&sup2; &times; 3 = 12. LCM = 2&sup3; &times; 3&sup2; = 72.</li>
+<li><b>Division (ladder) method:</b> divide both by a common prime while you can: 24, 36 &divide; 2 = 12, 18; &divide; 2 = 6, 9; &divide; 3 = 2, 3. The HCF is the product of the divisors, 2 &times; 2 &times; 3 = <b>12</b>. The LCM is the HCF times what is left over, 12 &times; 2 &times; 3 = <b>72</b>.</li>
+</ul>
+<p>Check: 12 &times; 72 = 864 = 24 &times; 36.</p>
+
+<h2>Useful facts and special cases</h2>
+<ul>
+<li>The HCF is never larger than the smallest number, and the LCM is never smaller than the largest number.</li>
+<li>The HCF always divides the LCM. For 24 and 36, 12 divides 72.</li>
+<li><b>Co-prime numbers</b> share no factor except 1, so HCF = 1 and LCM = the product. For 8 and 15: HCF = 1, LCM = 120. Two different primes are always co-prime, for example 7 and 13 give LCM 91.</li>
+<li>If one number divides the other, the smaller is the HCF and the larger is the LCM. For 6 and 18: HCF = 6, LCM = 18.</li>
+</ul>
+
+<h2>HCF and LCM of fractions</h2>
+<p>Write each fraction in lowest terms, then use these rules:</p>
+<ul>
+<li>HCF of fractions = HCF of the numerators &divide; LCM of the denominators.</li>
+<li>LCM of fractions = LCM of the numerators &divide; HCF of the denominators.</li>
+</ul>
+<p>For 2/3 and 4/9: HCF = HCF(2, 4) &divide; LCM(3, 9) = <b>2/9</b>, and LCM = LCM(2, 4) &divide; HCF(3, 9) = <b>4/3</b>. Check: (2/3) &divide; (2/9) = 3 and (4/9) &divide; (2/9) = 2, both whole numbers, so 2/9 divides both. Also 4/3 &divide; (2/3) = 2 and 4/3 &divide; (4/9) = 3, so both divide 4/3.</p>
+
+<h2>HCF and LCM of algebraic expressions</h2>
+<p>The same idea works on polynomials once you factorise. Take x&sup2; &minus; 1 and x&sup2; &minus; x. Factorising gives (x &minus; 1)(x + 1) and x(x &minus; 1). The HCF is the common factor, <b>x &minus; 1</b>. The LCM takes every factor once, <b>x(x &minus; 1)(x + 1)</b>. If you need to factorise first, the <a href="/algebra-simplifier.html">algebra simplifier</a> shows the steps.</p>
+
+<h2>More word problems</h2>
+<ul>
+<li><b>Buses:</b> two buses leave a stand every 20 and 30 minutes and both leave together at 8:00 am. The next time is after LCM(20, 30) = 60 minutes, at <b>9:00 am</b>.</li>
+<li><b>Cutting rope:</b> ropes of 24 m, 36 m and 60 m are cut into equal pieces with no waste. The longest possible piece is HCF(24, 36, 60) = <b>12 m</b>.</li>
+<li><b>Packing:</b> 48 pencils and 72 erasers are packed into identical packets using everything. The most packets is HCF(48, 72) = <b>24</b>, each with 2 pencils and 3 erasers.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Using HCF &times; LCM = a &times; b for three or more numbers. It only works for two.</li>
+<li>For the LCM, taking the <i>smallest</i> power of each prime. The LCM needs the <i>largest</i> power, the HCF the smallest.</li>
+<li>Leaving out a prime that appears in only one number when building the LCM. Every prime that appears must be included.</li>
+<li>Mixing up the two in word problems. &ldquo;Together again&rdquo; points to LCM, &ldquo;largest equal pieces&rdquo; points to HCF.</li>
+<li>Forgetting to subtract the remainder first in &ldquo;leaves remainder&rdquo; questions.</li>
+</ul>
+
+<h2>Where you will use this</h2>
+<p>LCM and HCF appear early in school arithmetic, when adding and simplifying fractions, and come back later in algebra, when you add rational expressions and factorise polynomials. They are also behind scheduling and grouping problems, and in programming when you reduce a ratio or find a repeating cycle. For related tools, try the <a href="/average-calculator.html">average calculator</a>, the <a href="/formula-library.html">formula library</a> or the <a href="/class-wise-formulas.html">class-wise formula pages</a>.</p>
+
 <h2>FAQ</h2>
 <details><summary>How do I find the HCF of two numbers?</summary><p>Use Euclid's algorithm: divide the larger by the smaller, then repeat with the remainder until it is 0. The last non-zero remainder is the HCF.</p></details>
 <details><summary>How do I find the LCM?</summary><p>For two numbers, LCM = (a × b) ÷ HCF. For more numbers, find the LCM of two, then with the next, and so on.</p></details>
 <details><summary>Is HCF the same as GCD?</summary><p>Yes. HCF, GCD (greatest common divisor) and GCF (greatest common factor) mean the same thing.</p></details>
 <details><summary>Can I use decimals or negatives?</summary><p>No. Use positive whole numbers only.</p></details>
+<details><summary>How do I find the HCF and LCM of three numbers?</summary><p>Work in pairs: HCF(a, b, c) = HCF(HCF(a, b), c) and LCM(a, b, c) = LCM(LCM(a, b), c). For 12, 18 and 24 the HCF is 6 and the LCM is 72. The rule HCF × LCM = product does not work for three numbers.</p></details>
+<details><summary>What is the HCF of two prime numbers?</summary><p>It is always 1, because two different primes share no factor except 1. Their LCM is their product, for example 7 and 13 give LCM 91.</p></details>
+<details><summary>Can the LCM be smaller than one of the numbers?</summary><p>No. The LCM is a multiple of every number, so it is at least as large as the biggest one. In the same way the HCF is never larger than the smallest number.</p></details>
+<details><summary>How do I find the HCF and LCM of fractions?</summary><p>Put each fraction in lowest terms. The HCF is the HCF of the numerators divided by the LCM of the denominators, and the LCM is the LCM of the numerators divided by the HCF of the denominators.</p></details>
+<details><summary>Does the calculator show steps for more than two numbers?</summary><p>The HCF and LCM are calculated for all the numbers you enter. Prime factors are shown for each number, and the Euclidean algorithm steps are shown for the first two numbers.</p></details>
 <h2>Related searches</h2>
 <p class="related-searches">People also search for: LCM and HCF calculator, LCM calculator, HCF calculator, GCD calculator, find LCM and HCF with steps.</p>
 <h2>More Calvo tools</h2>
-<div class="related"><a href="/fraction-calculator.html">Fraction Calculator</a><a href="/quadratic-equation-solver.html">Quadratic Equation Solver with Steps — Free</a><a href="/percentage-calculator.html">Percentage Calculator</a><a href="/programmer-calculator.html">Programmer Calculator</a></div>
+<div class="related"><a href="/fraction-calculator.html">Fraction Calculator</a><a href="/quadratic-equation-solver.html">Quadratic Equation Solver with Steps — Free</a><a href="/percentage-calculator.html">Percentage Calculator</a><a href="/average-calculator.html">Average Calculator</a><a href="/algebra-simplifier.html">Algebra Simplifier</a><a href="/programmer-calculator.html">Programmer Calculator</a></div>
 <p style="margin-top:22px">Working with fractions? Open the <a class="cta" href="/fraction-calculator.html">Fraction Calculator</a></p>
 </main>
 <footer>
