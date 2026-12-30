@@ -12,12 +12,14 @@
 /* Bump this version string every time you deploy
    a new version of the app so old caches get
    cleared and users pick up the update. */
-const CACHE_VERSION = 'calvo-cache-v158';
+const CACHE_VERSION = 'calvo-cache-v159';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './paper-pattern.html',
+  './mock-test.html',
+  './progress.js',
   './numericals.html',
   './12th-class-numericals.html',
   './11th-class-numericals.html',

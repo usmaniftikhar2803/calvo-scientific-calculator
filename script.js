@@ -3534,6 +3534,7 @@ setTimeout(() => {
   let quizIndex = 0;
   let quizScore = 0;
   let quizAnswered = false;
+  let quizLog = [];
   let quizWrongAnswers = []; // { cat, name, correctExpr, chosen, explanation }
 
   function shuffle(arr) {
@@ -3756,6 +3757,7 @@ setTimeout(() => {
     quizIndex = 0;
     quizScore = 0;
     quizWrongAnswers = [];
+    quizLog = [];
     if (quizCountScreen) quizCountScreen.style.display = 'none';
     quizSetupScreen.style.display = 'none';
     quizResultScreen.style.display = 'none';
@@ -3789,6 +3791,7 @@ setTimeout(() => {
     if (quizAnswered) return;
     quizAnswered = true;
     const isCorrect = chosen === correct;
+    quizLog.push({ subject: q.cat, topic: q.topic || '', q: q.name, options: q.options, answer: correct, explanation: explanation || '', ok: isCorrect });
     if (isCorrect) {
       quizScore++;
     } else {
@@ -3833,6 +3836,7 @@ setTimeout(() => {
     else if (pct < 50) msgKey = 'quiz_msg_practice';
     quizResultMsg.textContent = t(msgKey);
     renderWrongAnswerReview();
+    if (window.CalvoProgress) CalvoProgress.add(quizLog, 'Quiz', quizScore, quizQuestions.length);
   }
 
   function renderWrongAnswerReview() {
